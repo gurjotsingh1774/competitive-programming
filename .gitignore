@@ -1,14 +1,74 @@
-# Competitive Companion (CPH)
-.cph/
+# ==============================================================================
+# Competitive Programming .gitignore
+# ==============================================================================
 
-# Compiled binaries and object files
+# ------------------------------------------------------------------------------
+# 1. Compiled Binaries, Objects & Build Artifacts
+# ------------------------------------------------------------------------------
 *.o
+*.obj
 *.out
 *.exe
+*.app
+*.bin
 
-# Test files and artifacts
+# Precompiled Headers & Compilation Cache
+*.gch
+*.pch
+
+# Debug Symbols & Core Dumps
+*.dSYM/
+*.pdb
+*.idb
+core
+core.*
+
+# ------------------------------------------------------------------------------
+# 2. Local Contest I/O & Stress-Testing Artifacts
+# ------------------------------------------------------------------------------
+# Standard CP I/O files
 input.txt
 output.txt
+error.txt
+in.txt
+out.txt
+ans.txt
+*.in
+*.ans
+
+# Stress testing failures and debug logs
 failing_*.txt
 *.log
-cp-library
+
+# Local test scratch workspaces & generated library artifacts
+random_test/
+cp-library/
+
+# ------------------------------------------------------------------------------
+# 3. Competitive Companion & Judge Tools
+# ------------------------------------------------------------------------------
+.cph/
+.fastolympiad/
+
+# ------------------------------------------------------------------------------
+# 4. Editors, IDE & Operating System Files
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & swap files
+*~
+*.swp
+*.swo
+
+# VS Code local cache, history & generated snippets
+.vscode/.history/
+.vscode/*.log
+.vscode/combined.code-snippets
