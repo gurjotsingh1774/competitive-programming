@@ -51,7 +51,7 @@ Designed for competitive programming on platforms like **Codeforces**, **AtCoder
 │   │   ├── cp-sorting.code-snippets
 │   │   ├── cp-strings.code-snippets
 │   │   └── cp-techniques.code-snippets
-│   ├── data-structures/                        # Advanced data structures (17 files, 120 snippets)
+│   ├── data-structures/                        # Advanced data structures (17 files, 126 snippets)
 │   │   ├── cp-advanced-trees.code-snippets
 │   │   ├── cp-dsu.code-snippets
 │   │   ├── cp-fenwick.code-snippets
@@ -259,7 +259,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
 | | [cp-queue.code-snippets](.vscode/data-structures/cp-queue.code-snippets) | **2** | Circular Buffer Queue (FIFO ring buffer), Circular Array Deque. |
 | | [cp-segtree.code-snippets](.vscode/data-structures/cp-segtree.code-snippets) | **10** | Iterative SegTree (Monoid): Sum, Min, Max, GCD, Point Set/Add, Range Queries. |
 | | [cp-sparse-table.code-snippets](.vscode/data-structures/cp-sparse-table.code-snippets) | **6** | Static Range Minimum Queries (RMQ), Range Max, Range GCD in $\mathcal{O}(1)$ time. |
-| | [cp-stack.code-snippets](.vscode/data-structures/cp-stack.code-snippets) | **5** | Dynamic Array Stack, Monotonic Stack (NGE/NSE), Infix to Postfix conversion, Expression evaluation. |
+| | [cp-stack.code-snippets](.vscode/data-structures/cp-stack.code-snippets) | **11** | Dynamic Array Stack, Monotonic Stack (NGE/NSE/PGE/PSE, Single-Stack Combined Prev+Next), Infix to Postfix, Expression evaluation. |
 | | [cp-trie.code-snippets](.vscode/data-structures/cp-trie.code-snippets) | **2** | 26-way lowercase Prefix Trie, Binary XOR Trie ($< 2^B$). |
 | **Graphs** | [cp-graph-connectivity.code-snippets](.vscode/graphs/cp-graph-connectivity.code-snippets) | **9** | Kruskal, Prim, Borůvka, Tarjan SCC, 2-SAT, Bridges & Articulation Points, Kosaraju SCC, BCC. |
 | | [cp-graph-flows.code-snippets](.vscode/graphs/cp-graph-flows.code-snippets) | **3** | Dinic Max Flow & Min Cut, Min-Cost Max-Flow (SPFA), Hopcroft-Karp Maximum Matching. |
@@ -274,7 +274,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
 | | [cp-mobius-harmonic.code-snippets](.vscode/math/cp-mobius-harmonic.code-snippets) | **7** | Linear Sieve for $\phi$ and $\mu$, Harmonic Lemma quotient chunking ($O(\sqrt{N})$), Mertens function. |
 | | [cp-modular-arithmetic.code-snippets](.vscode/math/cp-modular-arithmetic.code-snippets) | **12** | Modular Integer (`mint`), Modular Exponentiation, Modular Inverse, Wilson's Theorem, CRT, Baby-Step Giant-Step, Tonelli-Shanks. |
 | | [cp-primes-sieves.code-snippets](.vscode/math/cp-primes-sieves.code-snippets) | **8** | Sieve of Eratosthenes, Linear Sieve (SPF), Segmented Sieve, Deterministic 64-bit Miller-Rabin, Pollard's Rho. |
-| **Total** | **37 Files** | **286** | **100% Modern C++17/20, Zero Compilation Warnings** |
+| **Total** | **37 Files** | **292** | **100% Modern C++17/20, Zero Compilation Warnings** |
 
 ---
 
@@ -328,7 +328,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
 </details>
 
 <details>
-<summary><b>3. Advanced Data Structures (17 files, 120 snippets)</b></summary>
+<summary><b>3. Advanced Data Structures (17 files, 126 snippets)</b></summary>
 
 - **Segment Trees & Variations (`cp-segtree`, `cp-lazy-segtree`, `cp-lichao-tree`)**:
   - `cp-segtree`: Iterative Point-Update Range-Query Monoid Segment Tree (Sum, Min, Max, GCD).
@@ -360,7 +360,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
   - BST, AVL Tree, Red-Black Tree, Min/Max Binary Heap.
   - 26-way lowercase Prefix Trie and Binary XOR Trie.
   - Sparse Table for static $\mathcal{O}(1)$ Range Minimum Queries (RMQ), Range Max, Range GCD.
-  - Circular Buffer Queue, Circular Array Deque, Linked Lists, Monotonic Stacks.
+  - Circular Buffer Queue, Circular Array Deque, Linked Lists, Monotonic Stacks (NGE, NSE, PGE, PSE, and Single-Stack Combined Prev+Next).
 
 </details>
 

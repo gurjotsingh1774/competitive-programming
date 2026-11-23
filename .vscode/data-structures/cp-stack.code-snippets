@@ -77,50 +77,6 @@
     ],
     "description": "Computes the nearest greater/smaller element to the left and right of every index in O(n) (0-indexed)."
   },
-  "Monotonic Stack (Next Greater/Smaller Values)": {
-    "prefix": [
-      "cp-monotonic-stack"
-    ],
-    "body": [
-      "#include<vector>",
-      "#include<stack>",
-      "",
-      "struct MonotonicStack {",
-      "    // Finds next greater value for each 0-indexed position (returns -1 if none); O(n)",
-      "    static std::vector<int> nextGreaterElement(const std::vector<int>& nums) {",
-      "        int n = nums.size();",
-      "        std::vector<int> result(n, -1);  // 0-indexed result",
-      "        std::stack<int> s;               // Stores 0-indexed indices",
-      "",
-      "        for (int i = 0; i < n; ++i) {",
-      "            while (!s.empty() && nums[s.top()] < nums[i]) {",
-      "                result[s.top()] = nums[i];",
-      "                s.pop();",
-      "            }",
-      "            s.push(i);",
-      "        }",
-      "        return result;",
-      "    }",
-      "",
-      "    // Finds next smaller value for each 0-indexed position (returns -1 if none); O(n)",
-      "    static std::vector<int> nextSmallerElement(const std::vector<int>& nums) {",
-      "        int n = nums.size();",
-      "        std::vector<int> result(n, -1);  // 0-indexed result",
-      "        std::stack<int> s;",
-      "",
-      "        for (int i = 0; i < n; ++i) {",
-      "            while (!s.empty() && nums[s.top()] > nums[i]) {",
-      "                result[s.top()] = nums[i];",
-      "                s.pop();",
-      "            }",
-      "            s.push(i);",
-      "        }",
-      "        return result;",
-      "    }",
-      "};"
-    ],
-    "description": "Next Greater Element (NGE) and Next Smaller Element (NSE) in O(n) using monotonic stack."
-  },
   "Expression Conversion: Infix to Postfix (Shunting-Yard)": {
     "prefix": [
       "cp-infix-to-postfix",
@@ -234,5 +190,191 @@
       "}"
     ],
     "description": "Evaluates postfix arithmetic expressions in O(n) time using an evaluation stack."
+  },
+  "Next Smaller Element (NSE)": {
+    "prefix": [
+      "cp-next-smaller",
+      "cp-nse",
+      "next-smaller"
+    ],
+    "body": [
+      "#include <vector>",
+      "",
+      "// Returns 0-indexed indices of next smaller element (-1 if none); O(n)",
+      "template <typename T>",
+      "std::vector<int> nextSmaller(const std::vector<T>& a) {",
+      "    int n = a.size();",
+      "    std::vector<int> nse(n, -1);",
+      "    std::vector<int> st; // Monotonic increasing stack of indices",
+      "    for (int i = 0; i < n; ++i) {",
+      "        while (!st.empty() && a[st.back()] > a[i]) {",
+      "            nse[st.back()] = i;",
+      "            st.pop_back();",
+      "        }",
+      "        st.push_back(i);",
+      "    }",
+      "    return nse;",
+      "}"
+    ],
+    "description": "Finds the 0-indexed index of the next strictly smaller element for each position using a monotonic stack in O(n) (returns -1 if none)."
+  },
+  "Previous Smaller Element (PSE)": {
+    "prefix": [
+      "cp-prev-smaller",
+      "cp-pse",
+      "prev-smaller"
+    ],
+    "body": [
+      "#include <vector>",
+      "",
+      "// Returns 0-indexed indices of previous smaller element (-1 if none); O(n)",
+      "template <typename T>",
+      "std::vector<int> prevSmaller(const std::vector<T>& a) {",
+      "    int n = a.size();",
+      "    std::vector<int> pse(n, -1);",
+      "    std::vector<int> st; // Monotonic increasing stack of indices",
+      "    for (int i = 0; i < n; ++i) {",
+      "        while (!st.empty() && a[st.back()] >= a[i]) {",
+      "            st.pop_back();",
+      "        }",
+      "        if (!st.empty()) {",
+      "            pse[i] = st.back();",
+      "        }",
+      "        st.push_back(i);",
+      "    }",
+      "    return pse;",
+      "}"
+    ],
+    "description": "Finds the 0-indexed index of the previous strictly smaller element for each position using a monotonic stack in O(n) (returns -1 if none)."
+  },
+  "Next Greater Element (NGE)": {
+    "prefix": [
+      "cp-next-greater",
+      "cp-nge",
+      "next-greater"
+    ],
+    "body": [
+      "#include <vector>",
+      "",
+      "// Returns 0-indexed indices of next greater element (-1 if none); O(n)",
+      "template <typename T>",
+      "std::vector<int> nextGreater(const std::vector<T>& a) {",
+      "    int n = a.size();",
+      "    std::vector<int> nge(n, -1);",
+      "    std::vector<int> st; // Monotonic decreasing stack of indices",
+      "    for (int i = 0; i < n; ++i) {",
+      "        while (!st.empty() && a[st.back()] < a[i]) {",
+      "            nge[st.back()] = i;",
+      "            st.pop_back();",
+      "        }",
+      "        st.push_back(i);",
+      "    }",
+      "    return nge;",
+      "}"
+    ],
+    "description": "Finds the 0-indexed index of the next strictly greater element for each position using a monotonic stack in O(n) (returns -1 if none)."
+  },
+  "Previous Greater Element (PGE)": {
+    "prefix": [
+      "cp-prev-greater",
+      "cp-pge",
+      "prev-greater"
+    ],
+    "body": [
+      "#include <vector>",
+      "",
+      "// Returns 0-indexed indices of previous greater element (-1 if none); O(n)",
+      "template <typename T>",
+      "std::vector<int> prevGreater(const std::vector<T>& a) {",
+      "    int n = a.size();",
+      "    std::vector<int> pge(n, -1);",
+      "    std::vector<int> st; // Monotonic decreasing stack of indices",
+      "    for (int i = 0; i < n; ++i) {",
+      "        while (!st.empty() && a[st.back()] <= a[i]) {",
+      "            st.pop_back();",
+      "        }",
+      "        if (!st.empty()) {",
+      "            pge[i] = st.back();",
+      "        }",
+      "        st.push_back(i);",
+      "    }",
+      "    return pge;",
+      "}"
+    ],
+    "description": "Finds the 0-indexed index of the previous strictly greater element for each position using a monotonic stack in O(n) (returns -1 if none)."
+  },
+  "Previous & Next Smaller Elements (Single Stack)": {
+    "prefix": [
+      "cp-prev-next-smaller",
+      "cp-pnse",
+      "prev-next-smaller"
+    ],
+    "body": [
+      "#include <vector>",
+      "",
+      "// Computes both previous smaller and next smaller indices in O(n) using a SINGLE stack",
+      "// prev[i] = index of nearest smaller element to the left (-1 if none)",
+      "// next[i] = index of nearest smaller element to the right (n if none)",
+      "template <typename T>",
+      "struct PrevNextSmaller {",
+      "    std::vector<int> prev;",
+      "    std::vector<int> next;",
+      "",
+      "    PrevNextSmaller(const std::vector<T>& a) {",
+      "        int n = a.size();",
+      "        prev.assign(n, -1);",
+      "        next.assign(n, n);",
+      "        std::vector<int> st; // Single monotonic increasing stack of indices",
+      "        for (int i = 0; i < n; ++i) {",
+      "            while (!st.empty() && a[st.back()] > a[i]) {",
+      "                next[st.back()] = i;",
+      "                st.pop_back();",
+      "            }",
+      "            if (!st.empty()) {",
+      "                prev[i] = st.back();",
+      "            }",
+      "            st.push_back(i);",
+      "        }",
+      "    }",
+      "};"
+    ],
+    "description": "Computes both Previous Smaller Element (PSE) and Next Smaller Element (NSE) indices in O(n) using a single monotonic stack pass."
+  },
+  "Previous & Next Greater Elements (Single Stack)": {
+    "prefix": [
+      "cp-prev-next-greater",
+      "cp-pnge",
+      "prev-next-greater"
+    ],
+    "body": [
+      "#include <vector>",
+      "",
+      "// Computes both previous greater and next greater indices in O(n) using a SINGLE stack",
+      "// prev[i] = index of nearest greater element to the left (-1 if none)",
+      "// next[i] = index of nearest greater element to the right (n if none)",
+      "template <typename T>",
+      "struct PrevNextGreater {",
+      "    std::vector<int> prev;",
+      "    std::vector<int> next;",
+      "",
+      "    PrevNextGreater(const std::vector<T>& a) {",
+      "        int n = a.size();",
+      "        prev.assign(n, -1);",
+      "        next.assign(n, n);",
+      "        std::vector<int> st; // Single monotonic decreasing stack of indices",
+      "        for (int i = 0; i < n; ++i) {",
+      "            while (!st.empty() && a[st.back()] < a[i]) {",
+      "                next[st.back()] = i;",
+      "                st.pop_back();",
+      "            }",
+      "            if (!st.empty()) {",
+      "                prev[i] = st.back();",
+      "            }",
+      "            st.push_back(i);",
+      "        }",
+      "    }",
+      "};"
+    ],
+    "description": "Computes both Previous Greater Element (PGE) and Next Greater Element (NGE) indices in O(n) using a single monotonic stack pass."
   }
 }
