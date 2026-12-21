@@ -6,6 +6,14 @@
       "cp-first-true"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Binary Search on Monotone Predicates",
+      "// ============================================================================",
+      "//  Trigger    : cp-binary-search-monotone, cp-binsearch-pred, cp-first-true",
+      "//  Guide      : Binary search on monotonic predicates over [lo, hi] finding",
+      "//               transition boundary without off-by-one errors.",
+      "// ============================================================================",
+      "",
       "// first_true: finds smallest 0-indexed value x in [lo, hi] with pred(x) == true (pattern: F...F T...T); returns hi + 1 if none; O(log(hi - lo))",
       "template <class P> long long first_true(long long lo, long long hi, P pred) {",
       "    long long l = lo, r = hi + 1;",
@@ -35,6 +43,14 @@
       "cp-ternary-search"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Ternary Search",
+      "// ============================================================================",
+      "//  Trigger    : cp-ternary-search",
+      "//  Guide      : Ternary Search to locate global minimum/maximum of unimodal",
+      "//               functions on integer or real intervals.",
+      "// ============================================================================",
+      "",
       "// Ternary search for integer minimum of strictly unimodal function f over [lo, hi]; O(log(hi - lo))",
       "template <class F> long long ternary_min_int(long long lo, long long hi, F f) {",
       "    while (hi - lo > 2) {",
@@ -65,6 +81,8 @@
       "cp-linear-search"
     ],
     "body": [
+      "// [Linear Search] (cp-linear-search)",
+      "// Guide: Sequential search returning 0-indexed position of target (or -1).",
       "// Returns 0-indexed index of target in arr; returns -1 if not found; O(n)",
       "int linearSearch(const vector<int>& arr, int target) {",
       "    for (size_t i = 0; i < arr.size(); i++) {",
@@ -80,6 +98,14 @@
       "cp-binary-search"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Binary Search",
+      "// ============================================================================",
+      "//  Trigger    : cp-binary-search",
+      "//  Guide      : Classic binary search on sorted array returning 0-indexed",
+      "//               position (or -1).",
+      "// ============================================================================",
+      "",
       "// Returns 0-indexed index of target in sorted arr; returns -1 if not found; O(log n)",
       "int binarySearch(const vector<int>& arr, int target) {",
       "    int low = 0, high = (int)arr.size() - 1;  // 0-indexed bounds",
@@ -100,6 +126,14 @@
       "cp-fib-search"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Fibonacci Search",
+      "// ============================================================================",
+      "//  Trigger    : cp-fibonacci-search, cp-fib-search",
+      "//  Guide      : Comparison-based search using Fibonacci numbers",
+      "//               (addition/subtraction only) returning 0-indexed position.",
+      "// ============================================================================",
+      "",
       "// Fibonacci search on sorted array arr; returns 0-indexed index of x (or -1 if none); O(log n)",
       "int fibonacciSearch(const vector<int>& arr, int x) {",
       "    int n = arr.size();",

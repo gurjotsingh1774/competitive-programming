@@ -2,6 +2,13 @@
   "Number Theoretic Transform (NTT)": {
     "prefix": "cp-poly-ntt",
     "body": [
+      "// ============================================================================",
+      "//  Number Theoretic Transform (NTT)",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-ntt",
+      "//  Guide      : Computes NTT modulo 998244353 in-place in O(N log N) time.",
+      "// ============================================================================",
+      "",
       "static_assert(mod == 998244353, \"poly.md needs MOD_VALUE 998244353 for NTT\");",
       "",
       "inline void ntt(vector<mint> &a, bool invert) {",
@@ -32,6 +39,14 @@
   "Polynomial Convolution": {
     "prefix": "cp-poly-conv",
     "body": [
+      "// ============================================================================",
+      "//  Polynomial Convolution",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-conv",
+      "//  Guide      : Multiplies two polynomials A(x) and B(x) modulo 998244353",
+      "//               using NTT in O((n+m) log(n+m)).",
+      "// ============================================================================",
+      "",
       "inline vector<mint> convolution(vector<mint> a, vector<mint> b) {",
       "    if (a.empty() || b.empty()) return {};",
       "    size_t need = a.size() + b.size() - 1;",
@@ -57,6 +72,14 @@
   "Polynomial Inverse Series": {
     "prefix": "cp-poly-inv",
     "body": [
+      "// ============================================================================",
+      "//  Polynomial Inverse Series",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-inv",
+      "//  Guide      : Computes formal power series inverse g(x) such that",
+      "//               f(x)*g(x) = 1 (mod x^deg) via Newton inversion.",
+      "// ============================================================================",
+      "",
       "inline vector<mint> poly_inverse(const vector<mint> &f, int n) {",
       "    vector<mint> g = {f[0].inv()};",
       "    for (int len = 1; len < n; len <<= 1) {",
@@ -77,6 +100,14 @@
   "Lagrange Interpolation (Consecutive Points)": {
     "prefix": "cp-poly-lagrange",
     "body": [
+      "// ============================================================================",
+      "//  Lagrange Interpolation (Consecutive Points)",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-lagrange",
+      "//  Guide      : Evaluates degree-d polynomial at query point x from values",
+      "//               at 0, 1, ..., d in O(d) time.",
+      "// ============================================================================",
+      "",
       "inline mint lagrange_consecutive(const vector<mint> &y, mint x) {",
       "    int n = y.size();",
       "    if ((ll)x.val() < n) return y[x.val()];",
@@ -100,6 +131,14 @@
   "kth Term of Linear Recurrence (Bostan-Mori)": {
     "prefix": "cp-poly-bostan-mori",
     "body": [
+      "// ============================================================================",
+      "//  kth Term of Linear Recurrence (Bostan-Mori)",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-bostan-mori",
+      "//  Guide      : Finds k-th term of linear recurrence in O(d log d log k)",
+      "//               via polynomial modulo exponentiation.",
+      "// ============================================================================",
+      "",
       "inline mint kth_term(const vector<mint> &c, const vector<mint> &a, ll k) {",
       "    int d = c.size();",
       "    if (k < (ll)a.size()) return a[k];",
@@ -131,6 +170,14 @@
   "Complex Fast Fourier Transform (FFT)": {
     "prefix": "cp-poly-fft",
     "body": [
+      "// ============================================================================",
+      "//  Complex Fast Fourier Transform (FFT)",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-fft",
+      "//  Guide      : In-place iterative Radix-2 Cooley-Tukey complex FFT for",
+      "//               general polynomial multiplication.",
+      "// ============================================================================",
+      "",
       "using cd = complex<double>;",
       "const double PI = acos(-1.0);",
       "",
@@ -182,6 +229,14 @@
   "Arbitrary Modulus Convolution (MTT / Split FFT)": {
     "prefix": "cp-poly-mtt",
     "body": [
+      "// ============================================================================",
+      "//  Arbitrary Modulus Convolution (MTT / Split FFT)",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-mtt",
+      "//  Guide      : Multiplies polynomials modulo any integer M (e.g. 10^9+7)",
+      "//               using 4-FFT complex splitting.",
+      "// ============================================================================",
+      "",
       "// Multiplies two polynomials modulo any arbitrary modulus m using 4-FFT MTT",
       "inline vector<long long> convolution_arbitrary_mod(const vector<long long> &a, const vector<long long> &b, long long m) {",
       "    if (a.empty() || b.empty()) return {};",
@@ -229,6 +284,14 @@
   "All-Pairs Sums and Differences (Frequency Convolutions)": {
     "prefix": "cp-poly-all-pairs-sum",
     "body": [
+      "// ============================================================================",
+      "//  All-Pairs Sums and Differences (Frequency Convolutions)",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-all-pairs-sum",
+      "//  Guide      : Frequency convolution counting all pairwise sums a_i + b_j",
+      "//               and differences a_i - b_j in O(V log V).",
+      "// ============================================================================",
+      "",
       "// Returns count of pairs (a_i, b_j) with sum s at index s",
       "inline vector<long long> all_pairs_sum(const vector<int> &a, const vector<int> &b) {",
       "    if (a.empty() || b.empty()) return {};",
@@ -256,6 +319,14 @@
   "All Cyclic Scalar Products (Circular Convolution)": {
     "prefix": "cp-poly-cyclic-conv",
     "body": [
+      "// ============================================================================",
+      "//  All Cyclic Scalar Products (Circular Convolution)",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-cyclic-conv",
+      "//  Guide      : Computes dot products with all cyclic shifts in O(n log n)",
+      "//               via polynomial multiplication.",
+      "// ============================================================================",
+      "",
       "inline vector<long long> cyclic_scalar_product(const vector<long long> &a, const vector<long long> &b) {",
       "    int n = a.size();",
       "    assert((int)b.size() == n);",
@@ -274,6 +345,14 @@
   "Attaching Cyclic Binary Stripes (Conflict Avoidance)": {
     "prefix": "cp-poly-binary-stripes",
     "body": [
+      "// ============================================================================",
+      "//  Attaching Cyclic Binary Stripes (Conflict Avoidance)",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-binary-stripes",
+      "//  Guide      : Finds all zero-conflict cyclic shift alignments for binary",
+      "//               sequences in O(n log n).",
+      "// ============================================================================",
+      "",
       "// Returns all valid cyclic shift offsets s where no index has 1 in both arrays",
       "inline vector<int> find_zero_conflict_shifts(const vector<long long> &a, const vector<long long> &b) {",
       "    auto conflicts = cyclic_scalar_product(a, b);",
@@ -289,6 +368,14 @@
   "String Matching with Wildcards using FFT": {
     "prefix": "cp-poly-wildcard-match",
     "body": [
+      "// ============================================================================",
+      "//  String Matching with Wildcards using FFT",
+      "// ============================================================================",
+      "//  Trigger    : cp-poly-wildcard-match",
+      "//  Guide      : Exact pattern matching with wildcard characters using",
+      "//               Clifford-Clifford FFT in O((n+m) log(n+m)).",
+      "// ============================================================================",
+      "",
       "// Returns 0-based start indices of all occurrences of pat in text (supporting wildcard '?')",
       "inline vector<int> string_matching_wildcard(const string &text, const string &pat, char wildcard = '?') {",
       "    int n = text.size(), m = pat.size();",

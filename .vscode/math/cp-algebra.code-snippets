@@ -2,6 +2,14 @@
   "Linear XOR Basis": {
     "prefix": "cp-alg-xor-basis",
     "body": [
+      "// ============================================================================",
+      "//  Linear XOR Basis",
+      "// ============================================================================",
+      "//  Trigger    : cp-alg-xor-basis",
+      "//  Guide      : Linear vector basis over GF(2) for B-bit integers. Solves",
+      "//               maximum XOR and k-th smallest XOR query.",
+      "// ============================================================================",
+      "",
       "// XorBasis: linear basis over GF(2) for values < 2^B. insert O(B), queries O(B).",
       "template <int B = 60> struct XorBasis {",
       "    ll b[B] = {};",
@@ -44,6 +52,14 @@
   "Matrix Algebra and Exponentiation": {
     "prefix": "cp-alg-matrix",
     "body": [
+      "// ============================================================================",
+      "//  Matrix Algebra and Exponentiation",
+      "// ============================================================================",
+      "//  Trigger    : cp-alg-matrix",
+      "//  Guide      : Matrix struct with cache-optimized multiplication and",
+      "//               binary exponentiation over mint.",
+      "// ============================================================================",
+      "",
       "struct Matrix {",
       "    int n, m;",
       "    vector<vector<mint>> a;",
@@ -122,6 +138,14 @@
   "Solving Linear Systems (Gaussian Elimination)": {
     "prefix": "cp-alg-solve-linear",
     "body": [
+      "// ============================================================================",
+      "//  Solving Linear Systems (Gaussian Elimination)",
+      "// ============================================================================",
+      "//  Trigger    : cp-alg-solve-linear",
+      "//  Guide      : Solves matrix equation A*x = b over Z_p using Gaussian",
+      "//               elimination with rank and solution analysis.",
+      "// ============================================================================",
+      "",
       "// Solves A x = b over Z_p. Returns false if inconsistent; otherwise one solution.",
       "inline bool solve_linear(Matrix A, vector<mint> b, vector<mint> &x) {",
       "    int n = A.n, m = A.m;",

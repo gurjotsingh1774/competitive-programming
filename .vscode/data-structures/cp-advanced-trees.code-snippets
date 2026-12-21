@@ -4,6 +4,14 @@
       "cp-bst"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Binary Search Tree (BST)",
+      "// ============================================================================",
+      "//  Trigger    : cp-bst",
+      "//  Guide      : Binary Search Tree supporting average O(log n) insertion,",
+      "//               deletion, and search.",
+      "// ============================================================================",
+      "",
       "#include<iostream>",
       "",
       "template <typename T>",
@@ -94,6 +102,14 @@
       "cp-avl-tree"
     ],
     "body": [
+      "// ============================================================================",
+      "//  AVL Tree (Self-Balancing BST)",
+      "// ============================================================================",
+      "//  Trigger    : cp-avl, cp-avl-tree",
+      "//  Guide      : Height-balanced AVL Tree guaranteeing worst-case O(log n)",
+      "//               operations.",
+      "// ============================================================================",
+      "",
       "#include<iostream>",
       "#include<algorithm>",
       "",
@@ -177,6 +193,14 @@
       "cp-rbtree"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Red-Black Tree",
+      "// ============================================================================",
+      "//  Trigger    : cp-rb-tree, cp-rbtree",
+      "//  Guide      : Self-balancing Red-Black Tree guaranteeing O(log n) worst-",
+      "//               case time with minimal rotation overhead.",
+      "// ============================================================================",
+      "",
       "#include<iostream>",
       "",
       "enum Color { RED, BLACK };",

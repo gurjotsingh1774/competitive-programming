@@ -5,6 +5,14 @@
       "cp-queue-circular"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Circular Buffer Queue",
+      "// ============================================================================",
+      "//  Trigger    : cp-circular-queue, cp-queue-circular",
+      "//  Guide      : FIFO fixed-size ring buffer queue avoiding dynamic",
+      "//               reallocation overhead.",
+      "// ============================================================================",
+      "",
       "#include<vector>",
       "#include<stdexcept>",
       "",
@@ -62,6 +70,14 @@
       "cp-deque-circular"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Circular Array Deque",
+      "// ============================================================================",
+      "//  Trigger    : cp-array-deque, cp-deque-circular",
+      "//  Guide      : Double-Ended Queue on circular ring buffer with O(1)",
+      "//               operations at both ends.",
+      "// ============================================================================",
+      "",
       "#include<vector>",
       "#include<stdexcept>",
       "",

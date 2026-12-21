@@ -6,6 +6,15 @@
       "cp-rmq"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Sparse Table (Range Minimum Query - RMQ)",
+      "// ============================================================================",
+      "//  Trigger    : cp-sparse-table, cp-st, cp-rmq",
+      "//  Guide      : Sparse Table for static Range Minimum Queries (RMQ).",
+      "//               Precomputes in O(n log n) time and space; answers queries",
+      "//               on inclusive range [l, r] in O(1) time.",
+      "// ============================================================================",
+      "",
       "// Sparse Table for static range minimum queries (RMQ) in O(1) time after O(n log n) build.",
       "struct SparseTable {",
       "    int n = 0, K = 0;",
@@ -61,6 +70,15 @@
       "cp-gst"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Generic Sparse Table (Custom Idempotent Op)",
+      "// ============================================================================",
+      "//  Trigger    : cp-generic-sparse-table, cp-gst",
+      "//  Guide      : Generic Sparse Table for static range queries with any",
+      "//               idempotent operation f(x, x) = x (min, max, gcd, etc.) in",
+      "//               O(1) time.",
+      "// ============================================================================",
+      "",
       "// Generic Sparse Table for any idempotent operation (min, max, gcd, bitwise and/or) in O(1) query.",
       "template <typename T, class Op>",
       "struct GenericSparseTable {",
@@ -108,6 +126,9 @@
       "cp-sparse-table-init"
     ],
     "body": [
+      "// [SparseTable: Instantiate (RMQ Min)] (cp-st-init, cp-st-min, cp-sparse-table-init)",
+      "// Guide: Instantiate 0-indexed SparseTable over vector a for O(1) range",
+      "//        minimum queries [l, r].",
       "SparseTable ${1:sp}(${2:a});  // 0-indexed inclusive [l, r]",
       "// int min_val = ${1:sp}.query(${3:l}, ${4:r});"
     ],
@@ -118,6 +139,9 @@
       "cp-st-max"
     ],
     "body": [
+      "// [SparseTable: Instantiate (Range Max)] (cp-st-max)",
+      "// Guide: Instantiate GenericSparseTable over vector a for O(1) range maximum",
+      "//        queries [l, r].",
       "auto ${1:max_op} = [](${2:int} x, ${2:int} y) { return max(x, y); };",
       "GenericSparseTable<${2:int}, decltype(${1:max_op})> ${3:sp_max}(${4:a}, ${1:max_op});  // 0-indexed inclusive [l, r]",
       "// ${2:int} max_val = ${3:sp_max}.query(${5:l}, ${6:r});"
@@ -129,6 +153,9 @@
       "cp-st-gcd"
     ],
     "body": [
+      "// [SparseTable: Instantiate (Range GCD)] (cp-st-gcd)",
+      "// Guide: Instantiate GenericSparseTable over vector a for O(1) range GCD",
+      "//        queries [l, r].",
       "auto ${1:gcd_op} = [](${2:int} x, ${2:int} y) { return std::gcd(x, y); };",
       "GenericSparseTable<${2:int}, decltype(${1:gcd_op})> ${3:sp_gcd}(${4:a}, ${1:gcd_op});  // 0-indexed inclusive [l, r]",
       "// ${2:int} gcd_val = ${3:sp_gcd}.query(${5:l}, ${6:r});"
@@ -140,6 +167,8 @@
       "cp-st-query"
     ],
     "body": [
+      "// [SparseTable: Range Query] (cp-st-query)",
+      "// Guide: O(1) range query on SparseTable over inclusive range [l, r].",
       "${1:sp}.query(${2:l}, ${3:r})"
     ],
     "description": "O(1) range query on SparseTable over inclusive range [l, r]."

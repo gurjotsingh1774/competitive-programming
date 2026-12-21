@@ -2,6 +2,14 @@
   "Trial Division Primality Test": {
     "prefix": "cp-prime-trial",
     "body": [
+      "// ============================================================================",
+      "//  Trial Division Primality Test",
+      "// ============================================================================",
+      "//  Trigger    : cp-prime-trial",
+      "//  Guide      : Trial division primality test with 6k±1 optimization in",
+      "//               O(sqrt(n)) time.",
+      "// ============================================================================",
+      "",
       "inline bool is_prime_trial(long long n) {",
       "    if (n <= 1) return false;",
       "    if (n <= 3) return true;",
@@ -12,11 +20,19 @@
       "    return true;",
       "}"
     ],
-    "description": "Trial division primality test with 6k\u00b11 optimization in O(sqrt(n)) time."
+    "description": "Trial division primality test with 6k±1 optimization in O(sqrt(n)) time."
   },
   "Deterministic 64-bit Miller-Rabin Primality Test": {
     "prefix": "cp-prime-miller-rabin",
     "body": [
+      "// ============================================================================",
+      "//  Deterministic 64-bit Miller-Rabin Primality Test",
+      "// ============================================================================",
+      "//  Trigger    : cp-prime-miller-rabin",
+      "//  Guide      : Deterministic Miller-Rabin primality test for 64-bit",
+      "//               integers using 12 prime bases.",
+      "// ============================================================================",
+      "",
       "inline bool miller_rabin(ull n) {",
       "    if (n < 2) return false;",
       "    static const ull bases[] = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};",
@@ -42,6 +58,14 @@
   "Sieve of Eratosthenes (Classical)": {
     "prefix": "cp-sieve-eratosthenes",
     "body": [
+      "// ============================================================================",
+      "//  Sieve of Eratosthenes (Classical)",
+      "// ============================================================================",
+      "//  Trigger    : cp-sieve-eratosthenes",
+      "//  Guide      : Classical Sieve of Eratosthenes computing boolean is_prime",
+      "//               and sorted primes up to N in O(N log log N).",
+      "// ============================================================================",
+      "",
       "// Sieve of Eratosthenes up to n in O(n log log n)",
       "vector<bool> is_prime;",
       "vector<int> primes;",
@@ -66,6 +90,14 @@
   "Linear Sieve SPF (Smallest Prime Factor)": {
     "prefix": "cp-sieve-linear-spf",
     "body": [
+      "// ============================================================================",
+      "//  Linear Sieve SPF (Smallest Prime Factor)",
+      "// ============================================================================",
+      "//  Trigger    : cp-sieve-linear-spf",
+      "//  Guide      : Euler Linear Sieve precomputing Smallest Prime Factor (spf)",
+      "//               and primes in strictly O(N) time.",
+      "// ============================================================================",
+      "",
       "// Euler's Linear Sieve: computes Smallest Prime Factor (spf) in strictly O(n)",
       "vector<int> spf, primes;",
       "void sieve_spf(int n) {",
@@ -88,6 +120,14 @@
   "Segmented Sieve of Eratosthenes": {
     "prefix": "cp-sieve-segmented",
     "body": [
+      "// ============================================================================",
+      "//  Segmented Sieve of Eratosthenes",
+      "// ============================================================================",
+      "//  Trigger    : cp-sieve-segmented",
+      "//  Guide      : Segmented Sieve of Eratosthenes finding all primes in range",
+      "//               [L, R] where R <= 10^12 and R - L <= 10^7.",
+      "// ============================================================================",
+      "",
       "#include<vector>",
       "#include<cmath>",
       "#include<algorithm>",
@@ -132,6 +172,14 @@
   "Ultra-Fast Prime Sieve (FastSieve min_25)": {
     "prefix": "cp-sieve-wheel-fast",
     "body": [
+      "// ============================================================================",
+      "//  Ultra-Fast Prime Sieve (FastSieve min_25)",
+      "// ============================================================================",
+      "//  Trigger    : cp-sieve-wheel-fast",
+      "//  Guide      : Ultra-fast segmented wheel sieve (mod 30) by min_25",
+      "//               generating primes up to 10^9 in ~0.5s.",
+      "// ============================================================================",
+      "",
       "// FastSieve (min_25): Wheel-30 segmented sieve for n <= 10^9 in ~0.5s",
       "struct FastSieve {",
       "    int n;",
@@ -235,6 +283,14 @@
   "Prime Counting Function (Lucy Hedgehog)": {
     "prefix": "cp-prime-count-lucy",
     "body": [
+      "// ============================================================================",
+      "//  Prime Counting Function (Lucy Hedgehog)",
+      "// ============================================================================",
+      "//  Trigger    : cp-prime-count-lucy",
+      "//  Guide      : Computes pi(n) (number of primes <= n) in O(n^(3/4)) time",
+      "//               and O(n^(1/2)) space via Lucy Hedgehog DP.",
+      "// ============================================================================",
+      "",
       "// Lucy Hedgehog DP: computes pi(n) (number of primes <= n) in O(n^{3/4}) time",
       "struct PrimeCount {",
       "    long long count(long long n) const {",
@@ -276,6 +332,14 @@
   "Prime Gaps Analyzer": {
     "prefix": "cp-prime-gaps",
     "body": [
+      "// ============================================================================",
+      "//  Prime Gaps Analyzer",
+      "// ============================================================================",
+      "//  Trigger    : cp-prime-gaps",
+      "//  Guide      : Analyzes consecutive prime gaps up to N: max gap, twin",
+      "//               prime counts, sexy prime counts, and gap frequency.",
+      "// ============================================================================",
+      "",
       "// PrimeGaps: Analyzes prime gaps, twin primes, max gap, and nearest primes up to n",
       "struct PrimeGaps {",
       "    int n;",

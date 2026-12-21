@@ -2,6 +2,8 @@
   "Check Is Divisor": {
     "prefix": "cp-div-check",
     "body": [
+      "// [Check Is Divisor] (cp-div-check)",
+      "// Guide: Checks if d is a non-zero divisor of n.",
       "inline bool is_divisor(long long d, long long n) {",
       "    return d > 0 && n % d == 0;",
       "}"
@@ -11,6 +13,14 @@
   "All Divisors of N (Trial Division)": {
     "prefix": "cp-div-all-trial",
     "body": [
+      "// ============================================================================",
+      "//  All Divisors of N (Trial Division)",
+      "// ============================================================================",
+      "//  Trigger    : cp-div-all-trial",
+      "//  Guide      : Finds all positive divisors of n in sorted order via",
+      "//               O(sqrt(n)) trial division.",
+      "// ============================================================================",
+      "",
       "inline vector<long long> divisors_of(long long n, bool sort_result = true) {",
       "    vector<long long> a, b;",
       "    for (long long i = 1; i * i <= n; i++) {",
@@ -31,6 +41,14 @@
   "Harmonic Divisor Sieve (All Sorted Divisors)": {
     "prefix": "cp-div-sieve-all",
     "body": [
+      "// ============================================================================",
+      "//  Harmonic Divisor Sieve (All Sorted Divisors)",
+      "// ============================================================================",
+      "//  Trigger    : cp-div-sieve-all",
+      "//  Guide      : Harmonic divisor sieve computing full sorted divisor lists",
+      "//               for all numbers 1..N in O(N log N) time.",
+      "// ============================================================================",
+      "",
       "// Harmonic divisor sieve: computes sorted divisor lists for all 1 <= i <= n in O(n log n)",
       "vector<vector<int>> divisors;",
       "void precompute_divisors(int n) {",
@@ -47,6 +65,14 @@
   "Count Divisors d(n) (Trial Division)": {
     "prefix": "cp-div-count-trial",
     "body": [
+      "// ============================================================================",
+      "//  Count Divisors d(n) (Trial Division)",
+      "// ============================================================================",
+      "//  Trigger    : cp-div-count-trial",
+      "//  Guide      : Computes the number of positive divisors d(n) in O(sqrt(n))",
+      "//               time.",
+      "// ============================================================================",
+      "",
       "inline long long count_divisors(long long n) {",
       "    long long total = 1;",
       "    for (long long d = 2; d * d <= n; d++) {",
@@ -68,6 +94,14 @@
   "Sum of Divisors sigma(n) (Trial Division)": {
     "prefix": "cp-div-sum-trial",
     "body": [
+      "// ============================================================================",
+      "//  Sum of Divisors sigma(n) (Trial Division)",
+      "// ============================================================================",
+      "//  Trigger    : cp-div-sum-trial",
+      "//  Guide      : Computes the sum of positive divisors sigma(n) in",
+      "//               O(sqrt(n)) time.",
+      "// ============================================================================",
+      "",
       "inline long long sum_of_divisors(long long n) {",
       "    long long sum = 1;",
       "    for (long long d = 2; d * d <= n; d++) {",
@@ -90,6 +124,14 @@
   "Trial Division Prime Factorization": {
     "prefix": "cp-factor-trial",
     "body": [
+      "// ============================================================================",
+      "//  Trial Division Prime Factorization",
+      "// ============================================================================",
+      "//  Trigger    : cp-factor-trial",
+      "//  Guide      : Prime factorization of n using 6k±1 trial division in",
+      "//               O(sqrt(n)) time.",
+      "// ============================================================================",
+      "",
       "inline vector<pair<long long, int>> prime_factorize(long long n) {",
       "    vector<pair<long long, int>> factors;",
       "    for (long long d = 2; d * d <= n; d++) {",
@@ -106,11 +148,19 @@
       "    return factors;",
       "}"
     ],
-    "description": "Prime factorization of n using 6k\u00b11 trial division in O(sqrt(n)) time."
+    "description": "Prime factorization of n using 6k±1 trial division in O(sqrt(n)) time."
   },
   "Pollard Rho Factorization": {
     "prefix": "cp-factor-pollard-rho",
     "body": [
+      "// ============================================================================",
+      "//  Pollard Rho Factorization",
+      "// ============================================================================",
+      "//  Trigger    : cp-factor-pollard-rho",
+      "//  Guide      : Pollards rho integer factorization using Brent cycle",
+      "//               detection and Miller-Rabin in O(n^(1/4)) time.",
+      "// ============================================================================",
+      "",
       "inline ull pollard_rho(ull n) {",
       "    if (n % 2 == 0) return 2;",
       "    static mt19937_64 rg(chrono::steady_clock::now().time_since_epoch().count());",
@@ -145,6 +195,14 @@
   "Fibonacci Fast Doubling and Pisano Period": {
     "prefix": "cp-fib-doubling",
     "body": [
+      "// ============================================================================",
+      "//  Fibonacci Fast Doubling and Pisano Period",
+      "// ============================================================================",
+      "//  Trigger    : cp-fib-doubling",
+      "//  Guide      : Computes (F_n, F_{n+1}) in O(log n) time via fast doubling",
+      "//               and finds Pisano period modulo m.",
+      "// ============================================================================",
+      "",
       "#include<utility>",
       "",
       "// Returns pair {F(n), F(n+1)} modulo mod",
@@ -187,6 +245,14 @@
   "LCM of Fibonacci Numbers": {
     "prefix": "cp-fib-lcm",
     "body": [
+      "// ============================================================================",
+      "//  LCM of Fibonacci Numbers",
+      "// ============================================================================",
+      "//  Trigger    : cp-fib-lcm",
+      "//  Guide      : Computes LCM(F_{a_1}, ..., F_{a_n}) modulo mod via",
+      "//               multiplicative Möbius inversion.",
+      "// ============================================================================",
+      "",
       "#include <vector>",
       "",
       "// Solves LCM(F_{a_1}, F_{a_2}, ..., F_{a_n}) modulo mod in O(|D|) per query",
@@ -245,6 +311,6 @@
       "    }",
       "};"
     ],
-    "description": "Computes LCM(F_{a_1}, ..., F_{a_n}) modulo mod via multiplicative M\u00f6bius inversion."
+    "description": "Computes LCM(F_{a_1}, ..., F_{a_n}) modulo mod via multiplicative Möbius inversion."
   }
 }

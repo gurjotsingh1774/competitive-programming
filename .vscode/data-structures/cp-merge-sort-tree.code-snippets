@@ -5,6 +5,14 @@
       "cp-mst"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Merge Sort Tree",
+      "// ============================================================================",
+      "//  Trigger    : cp-merge-sort-tree, cp-mst",
+      "//  Guide      : Merge Sort Tree (0-indexed [l, r] inclusive) with generic",
+      "//               canonical-segment query in O(log^2 n).",
+      "// ============================================================================",
+      "",
       "template <class T = int>",
       "struct MergeSortTree {",
       "    int n;",
@@ -76,6 +84,8 @@
       "cp-mst-init"
     ],
     "body": [
+      "// [MergeSortTree: Initialize] (cp-mst-init)",
+      "// Guide: Instantiate a MergeSortTree over vector a (0-indexed).",
       "MergeSortTree<${1:int}> ${2:mst}(${3:a});  // 0-indexed: a is vector<${1}>"
     ],
     "description": "Instantiate a MergeSortTree over vector a (0-indexed)."
@@ -85,6 +95,8 @@
       "cp-mst-leq"
     ],
     "body": [
+      "// [MergeSortTree: Count <= x] (cp-mst-leq)",
+      "// Guide: Count elements <= x in range [l, r] using upper_bound in O(log^2 n).",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:v}) { return upper_bound(${4:v}.begin(), ${4:v}.end(), ${5:x}) - ${4:v}.begin(); })"
     ],
     "description": "Count elements <= x in range [l, r] using upper_bound in O(log^2 n)."
@@ -94,6 +106,8 @@
       "cp-mst-lt"
     ],
     "body": [
+      "// [MergeSortTree: Count < x] (cp-mst-lt)",
+      "// Guide: Count elements < x in range [l, r] using lower_bound in O(log^2 n).",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:v}) { return lower_bound(${4:v}.begin(), ${4:v}.end(), ${5:x}) - ${4:v}.begin(); })"
     ],
     "description": "Count elements < x in range [l, r] using lower_bound in O(log^2 n)."
@@ -103,6 +117,9 @@
       "cp-mst-geq"
     ],
     "body": [
+      "// [MergeSortTree: Count >= x] (cp-mst-geq)",
+      "// Guide: Count elements >= x in range [l, r] using end - lower_bound in",
+      "//        O(log^2 n).",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:v}) { return ${4:v}.end() - lower_bound(${4:v}.begin(), ${4:v}.end(), ${5:x}); })"
     ],
     "description": "Count elements >= x in range [l, r] using end - lower_bound in O(log^2 n)."
@@ -112,6 +129,9 @@
       "cp-mst-gt"
     ],
     "body": [
+      "// [MergeSortTree: Count > x] (cp-mst-gt)",
+      "// Guide: Count elements > x in range [l, r] using end - upper_bound in O(log^2",
+      "//        n).",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:v}) { return ${4:v}.end() - upper_bound(${4:v}.begin(), ${4:v}.end(), ${5:x}); })"
     ],
     "description": "Count elements > x in range [l, r] using end - upper_bound in O(log^2 n)."
@@ -121,6 +141,8 @@
       "cp-mst-range"
     ],
     "body": [
+      "// [MergeSortTree: Count in [x, y]] (cp-mst-range)",
+      "// Guide: Count elements in value range [x, y] within a[l..r] in O(log^2 n).",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:v}) { return upper_bound(${4:v}.begin(), ${4:v}.end(), ${6:y}) - lower_bound(${4:v}.begin(), ${4:v}.end(), ${5:x}); })"
     ],
     "description": "Count elements in value range [x, y] within a[l..r] in O(log^2 n)."
@@ -130,6 +152,9 @@
       "cp-mst-query"
     ],
     "body": [
+      "// [MergeSortTree: Custom Query] (cp-mst-query)",
+      "// Guide: Custom query over canonical segment vectors covering [l, r] in",
+      "//        MergeSortTree.",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:v}) {",
       "    return ${0:/* custom segment count or condition */};",
       "})"
@@ -142,6 +167,14 @@
       "cp-mst-utils"
     ],
     "body": [
+      "// ============================================================================",
+      "//  MergeSortTree: Helper Functions",
+      "// ============================================================================",
+      "//  Trigger    : cp-mst-helpers, cp-mst-utils",
+      "//  Guide      : Standalone helper functions for MergeSortTree (count_leq,",
+      "//               count_lt, count_geq, count_gt, count_range, kth).",
+      "// ============================================================================",
+      "",
       "template <class T>",
       "int count_leq(const MergeSortTree<T> &mst, int l, int r, const T &x) {",
       "    return mst.query(l, r, [&](const auto &v) { return upper_bound(v.begin(), v.end(), x) - v.begin(); });",
@@ -174,6 +207,9 @@
       "cp-mst-kth"
     ],
     "body": [
+      "// [MergeSortTree: K-th Element] (cp-mst-kth)",
+      "// Guide: Range k-th smallest element (1-indexed k) in range [l, r] in O(log^3",
+      "//        n).",
       "${1:mst}.kth(${2:l}, ${3:r}, ${4:k})"
     ],
     "description": "Range k-th smallest element (1-indexed k) in range [l, r] in O(log^3 n)."
@@ -184,6 +220,14 @@
       "cp-pmst"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Point Update Merge Sort Tree",
+      "// ============================================================================",
+      "//  Trigger    : cp-point-update-mst, cp-pmst",
+      "//  Guide      : Point-Update Merge Sort Tree via PBDS ordered_set. O(log^2",
+      "//               n) update & order count, O(log^3 n) range kth element.",
+      "// ============================================================================",
+      "",
       "#include <ext/pb_ds/assoc_container.hpp>",
       "#include <ext/pb_ds/tree_policy.hpp>",
       "",
@@ -278,6 +322,8 @@
       "cp-pmst-init"
     ],
     "body": [
+      "// [PointUpdateMergeSortTree: Initialize] (cp-pmst-init)",
+      "// Guide: Instantiate a PointUpdateMergeSortTree over vector a (0-indexed).",
       "PointUpdateMergeSortTree<${1:long long}> ${2:mst}(${3:a});  // 0-indexed: a is vector<${1}>"
     ],
     "description": "Instantiate a PointUpdateMergeSortTree over vector a (0-indexed)."
@@ -287,6 +333,8 @@
       "cp-pmst-update"
     ],
     "body": [
+      "// [PointUpdateMergeSortTree: Point Update] (cp-pmst-update)",
+      "// Guide: Point update a[idx] = new_val in O(log^2 n).",
       "${1:mst}.point_update(${2:idx}, ${3:new_val});"
     ],
     "description": "Point update a[idx] = new_val in O(log^2 n)."
@@ -296,6 +344,8 @@
       "cp-pmst-leq"
     ],
     "body": [
+      "// [PointUpdateMergeSortTree: Count <= x] (cp-pmst-leq)",
+      "// Guide: Count elements <= x in range [l, r] in O(log^2 n).",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:s}) { return (int)${4:s}.order_of_key({${5:x}, numeric_limits<int>::max()}); })"
     ],
     "description": "Count elements <= x in range [l, r] in O(log^2 n)."
@@ -305,6 +355,8 @@
       "cp-pmst-lt"
     ],
     "body": [
+      "// [PointUpdateMergeSortTree: Count < x] (cp-pmst-lt)",
+      "// Guide: Count elements < x in range [l, r] in O(log^2 n).",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:s}) { return (int)${4:s}.order_of_key({${5:x}, numeric_limits<int>::min()}); })"
     ],
     "description": "Count elements < x in range [l, r] in O(log^2 n)."
@@ -314,6 +366,8 @@
       "cp-pmst-geq"
     ],
     "body": [
+      "// [PointUpdateMergeSortTree: Count >= x] (cp-pmst-geq)",
+      "// Guide: Count elements >= x in range [l, r] in O(log^2 n).",
       "(${3:r} - ${2:l} + 1) - ${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:s}) { return (int)${4:s}.order_of_key({${5:x}, numeric_limits<int>::min()}); })"
     ],
     "description": "Count elements >= x in range [l, r] in O(log^2 n)."
@@ -323,6 +377,8 @@
       "cp-pmst-gt"
     ],
     "body": [
+      "// [PointUpdateMergeSortTree: Count > x] (cp-pmst-gt)",
+      "// Guide: Count elements > x in range [l, r] in O(log^2 n).",
       "(${3:r} - ${2:l} + 1) - ${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:s}) { return (int)${4:s}.order_of_key({${5:x}, numeric_limits<int>::max()}); })"
     ],
     "description": "Count elements > x in range [l, r] in O(log^2 n)."
@@ -332,6 +388,8 @@
       "cp-pmst-range"
     ],
     "body": [
+      "// [PointUpdateMergeSortTree: Count in [x, y]] (cp-pmst-range)",
+      "// Guide: Count elements in value range [x, y] within a[l..r] in O(log^2 n).",
       "${1:mst}.query(${2:l}, ${3:r}, [&](const auto &${4:s}) { return (int)${4:s}.order_of_key({${6:y}, numeric_limits<int>::max()}) - (int)${4:s}.order_of_key({${5:x}, numeric_limits<int>::min()}); })"
     ],
     "description": "Count elements in value range [x, y] within a[l..r] in O(log^2 n)."
@@ -341,6 +399,9 @@
       "cp-pmst-kth"
     ],
     "body": [
+      "// [PointUpdateMergeSortTree: K-th Element] (cp-pmst-kth)",
+      "// Guide: Range k-th smallest element (1-indexed k) in range [l, r] in O(log^3",
+      "//        n) using root find_by_order & order_of_key.",
       "${1:mst}.kth(${2:l}, ${3:r}, ${4:k})"
     ],
     "description": "Range k-th smallest element (1-indexed k) in range [l, r] in O(log^3 n) using root find_by_order & order_of_key."
@@ -351,6 +412,15 @@
       "cp-pmst-utils"
     ],
     "body": [
+      "// ============================================================================",
+      "//  PointUpdateMergeSortTree: Helper Functions",
+      "// ============================================================================",
+      "//  Trigger    : cp-pmst-helpers, cp-pmst-utils",
+      "//  Guide      : Standalone helper functions for PointUpdateMergeSortTree",
+      "//               (count_leq, count_lt, count_geq, count_gt, count_range,",
+      "//               kth).",
+      "// ============================================================================",
+      "",
       "template <class T, class Val = T>",
       "int count_leq(const PointUpdateMergeSortTree<T> &mst, int l, int r, const Val &x) {",
       "    return mst.query(l, r, [&](const auto &s) { return (int)s.order_of_key({(T)x, numeric_limits<int>::max()}); });",

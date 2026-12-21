@@ -4,6 +4,16 @@
       "cp-hld"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Heavy-Light Decomposition (HLD)",
+      "// ============================================================================",
+      "//  Trigger    : cp-hld",
+      "//  Guide      : Decomposes a tree into disjoint vertical paths so that any",
+      "//               simple path between two vertices traverses at most O(log n)",
+      "//               heavy chains. - DFS preorder layout maps every heavy path",
+      "//               and every subtree to contiguous index ra...",
+      "// ============================================================================",
+      "",
       "struct HLD {",
       "    int n;",
       "    vector<vector<int>> g;",
@@ -61,6 +71,17 @@
       "cp-centroid-decomp"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Centroid Decomposition",
+      "// ============================================================================",
+      "//  Trigger    : cp-centroid, cp-centroid-decomp",
+      "//  Guide      : Recursively splits a tree at its centroid to construct a",
+      "//               centroid tree of depth ≤ log_2 n. Used for divide-and-",
+      "//               conquer on paths (e.g., counting paths with length k or",
+      "//               specific properties).",
+      "//  Complexity : Build Time",
+      "// ============================================================================",
+      "",
       "// cpar[v] = parent in the centroid tree (-1 for root), clevel[v] = depth.",
       "struct CentroidDecomposition {",
       "    int n;",
@@ -96,7 +117,7 @@
       "    }",
       "};"
     ],
-    "description": "Recursively splits a tree at its centroid to construct a centroid tree of depth \u2264 log_2 n. Used for divide-and-conquer on paths (e.g., counting paths with length k or specific properties). | Complexity: - **Build Time..."
+    "description": "Recursively splits a tree at its centroid to construct a centroid tree of depth ≤ log_2 n. Used for divide-and-conquer on paths (e.g., counting paths with length k or specific properties). | Complexity: - **Build Time..."
   },
   "Lowest Common Ancestor (Binary Lifting)": {
     "prefix": [
@@ -104,6 +125,16 @@
       "cp-binary-lifting"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Lowest Common Ancestor (Binary Lifting)",
+      "// ============================================================================",
+      "//  Trigger    : cp-lca, cp-binary-lifting",
+      "//  Guide      : Precomputes 2^j-th parents of each node. Allows querying",
+      "//               the k-th ancestor, lowest common ancestor of two nodes, and",
+      "//               tree distance in O(log n) time.",
+      "//  Complexity : Build Time: O(n log n) - Query Time: O(log n",
+      "// ============================================================================",
+      "",
       "struct LCA {",
       "    int n, LOG;",
       "    vector<vector<int>> up;",
@@ -144,6 +175,16 @@
       "cp-euler-tour"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Euler Tour Intervals",
+      "// ============================================================================",
+      "//  Trigger    : cp-euler-tour",
+      "//  Guide      : Flattens tree subtrees into contiguous entry/exit time",
+      "//               intervals [tin[v], tout[v]). Node u is an ancestor of v if",
+      "//               and only if tin[u] ≤ tin[v] < tout[u].",
+      "//  Complexity : Build Time: O(n) iterative - Query Time:",
+      "// ============================================================================",
+      "",
       "struct EulerTour {",
       "    vector<int> tin, tout, order, par;",
       "    EulerTour(const vector<vector<int>> &g = {}, int root = 0) {",
@@ -163,13 +204,23 @@
       "    bool is_ancestor(int u, int v) const { return tin[u] <= tin[v] && tin[v] < tout[u]; }",
       "};"
     ],
-    "description": "Flattens tree subtrees into contiguous entry/exit time intervals [tin[v], tout[v]). Node u is an ancestor of v if and only if tin[u] \u2264 tin[v] < tout[u]. | Complexity: - **Build Time:** O(n) iterative - **Query Time:**..."
+    "description": "Flattens tree subtrees into contiguous entry/exit time intervals [tin[v], tout[v]). Node u is an ancestor of v if and only if tin[u] ≤ tin[v] < tout[u]. | Complexity: - **Build Time:** O(n) iterative - **Query Time:**..."
   },
   "Tree Diameter": {
     "prefix": [
       "cp-tree-diameter"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Tree Diameter",
+      "// ============================================================================",
+      "//  Trigger    : cp-tree-diameter",
+      "//  Guide      : Finds the longest simple path in an unweighted tree via",
+      "//               double BFS. Returns the ordered sequence of vertices along",
+      "//               the diameter path.",
+      "//  Complexity : Time Complexity: O(n) - Space Complexity: O(n)",
+      "// ============================================================================",
+      "",
       "inline vector<int> tree_diameter(const vector<vector<int>> &g) {",
       "    int n = g.size();",
       "    auto far = [&](int s, vector<int> &par) {",

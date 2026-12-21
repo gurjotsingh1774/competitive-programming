@@ -6,6 +6,17 @@
       "cp-lseg"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Lazy Segment Tree",
+      "// ============================================================================",
+      "//  Trigger    : cp-lazy-segtree, cp-lazy, cp-lseg",
+      "//  Guide      : Lazy segment tree: point_set / point_query / range_query",
+      "//               [l, r) / total_query / point_update / range_update /",
+      "//               max_right. Needs Node, combine, node_id, Tag, apply_tag,",
+      "//               compose_tag, tag_id - use the lseg-* snippets for ready-",
+      "//               made instantiations.",
+      "// ============================================================================",
+      "",
       "// Lazy segment tree (range update + range query). 0-based, half-open [l, r).",
       "//   Node            : aggregate stored per segment          Tag : pending update",
       "//   combine         : Node x Node -> Node (associative)     apply_tag(f, x)    : apply Tag f to Node x",
@@ -148,6 +159,14 @@
       "cp-lseg-add-sum"
     ],
     "body": [
+      "// ============================================================================",
+      "//  LazySegTree: Range Add, Range Sum",
+      "// ============================================================================",
+      "//  Trigger    : cp-lseg-add-sum",
+      "//  Guide      : Range add / range sum lazy tree plus a ready variable.",
+      "//               Leaves carry len=1, so always build with make().",
+      "// ============================================================================",
+      "",
       "// Range add, range sum",
       "namespace RangeAddSum {",
       "    struct Node { long long sum; int len; };",
@@ -175,6 +194,13 @@
       "cp-lseg-add-min"
     ],
     "body": [
+      "// ============================================================================",
+      "//  LazySegTree: Range Add, Range Min",
+      "// ============================================================================",
+      "//  Trigger    : cp-lseg-add-min",
+      "//  Guide      : Range add / range min lazy tree plus a ready variable.",
+      "// ============================================================================",
+      "",
       "// Range add, range min",
       "namespace RangeAddMin {",
       "    using Node = long long;",
@@ -199,6 +225,13 @@
       "cp-lseg-add-max"
     ],
     "body": [
+      "// ============================================================================",
+      "//  LazySegTree: Range Add, Range Max",
+      "// ============================================================================",
+      "//  Trigger    : cp-lseg-add-max",
+      "//  Guide      : Range add / range max lazy tree plus a ready variable.",
+      "// ============================================================================",
+      "",
       "// Range add, range max",
       "namespace RangeAddMax {",
       "    using Node = long long;",
@@ -223,6 +256,13 @@
       "cp-lseg-set-min"
     ],
     "body": [
+      "// ============================================================================",
+      "//  LazySegTree: Range Set, Range Min",
+      "// ============================================================================",
+      "//  Trigger    : cp-lseg-set-min",
+      "//  Guide      : Range assign / range min lazy tree plus a ready variable.",
+      "// ============================================================================",
+      "",
       "// Range assign, range min  (assigned values must never equal NO_TAG)",
       "namespace RangeSetMin {",
       "    using Node = long long;",
@@ -248,6 +288,14 @@
       "cp-lseg-set-sum"
     ],
     "body": [
+      "// ============================================================================",
+      "//  LazySegTree: Range Set, Range Sum",
+      "// ============================================================================",
+      "//  Trigger    : cp-lseg-set-sum",
+      "//  Guide      : Range assign / range sum lazy tree plus a ready variable.",
+      "//               Leaves carry len=1, so always build with make().",
+      "// ============================================================================",
+      "",
       "// Range assign, range sum  (assigned values must never equal NO_TAG)",
       "namespace RangeSetSum {",
       "    struct Node { long long sum; int len; };",
@@ -276,6 +324,14 @@
       "cp-lseg-affine-sum"
     ],
     "body": [
+      "// ============================================================================",
+      "//  LazySegTree: Range Affine, Range Sum (mod)",
+      "// ============================================================================",
+      "//  Trigger    : cp-lseg-affine-sum",
+      "//  Guide      : Range affine update / range sum modulo 998244353 plus a",
+      "//               ready variable.",
+      "// ============================================================================",
+      "",
       "// Range x -> a*x + b, range sum mod 998244353  (keep a, b and initial values in [0, MOD))",
       "namespace RangeAffineSum {",
       "    const long long MOD = 998244353;",
@@ -304,6 +360,14 @@
       "cp-lseg-flip"
     ],
     "body": [
+      "// ============================================================================",
+      "//  LazySegTree: Range Flip, Count Ones",
+      "// ============================================================================",
+      "//  Trigger    : cp-lseg-flip",
+      "//  Guide      : Range flip / count ones lazy tree plus a ready variable.",
+      "//               Leaves carry len=1, so always build with make().",
+      "// ============================================================================",
+      "",
       "// Range flip of a 0/1 array, count of ones",
       "namespace RangeFlipCount {",
       "    struct Node { int ones, len; };",
@@ -332,6 +396,9 @@
       "cp-lseg-var"
     ],
     "body": [
+      "// [LazySegTree: New variable] (cp-lseg-new, cp-lseg-var)",
+      "// Guide: Create another variable for an already-inserted lseg-* namespace",
+      "//        (dropdown picks the namespace).",
       "auto ${1:seg} = ${2|RangeAddSum,RangeAddMin,RangeAddMax,RangeSetMin,RangeSetSum,RangeAffineSum,RangeFlipCount|}::make(${3:a});  // ${3}: size n or vector"
     ],
     "description": "Create another variable for an already-inserted lseg-* namespace (dropdown picks the namespace)."

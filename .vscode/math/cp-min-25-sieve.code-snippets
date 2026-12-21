@@ -2,6 +2,14 @@
   "Min_25 Sieve (Euler Totient Prefix Sum)": {
     "prefix": "cp-min25-totient",
     "body": [
+      "// ============================================================================",
+      "//  Min_25 Sieve (Euler Totient Prefix Sum)",
+      "// ============================================================================",
+      "//  Trigger    : cp-min25-totient",
+      "//  Guide      : Calculates sum_{i=1}^n phi(i) in O(n^(3/4) / log n) time",
+      "//               and O(sqrt(n)) space via Min_25 Sieve.",
+      "// ============================================================================",
+      "",
       "// Min_25 Sieve: computes sum_{i=1}^n phi(i) in O(n^(3/4) / log n) time and O(sqrt(n)) space",
       "using ll = long long;",
       "",
@@ -99,9 +107,18 @@
     ],
     "description": "Calculates sum_{i=1}^n phi(i) in O(n^(3/4) / log n) time and O(sqrt(n)) space via Min_25 Sieve."
   },
-  "Min_25 Sieve (Mertens Function / M\u00f6bius Prefix Sum)": {
+  "Min_25 Sieve (Mertens Function / Möbius Prefix Sum)": {
     "prefix": "cp-min25-mertens",
     "body": [
+      "// ============================================================================",
+      "//  Min_25 Sieve (Mertens Function / Möbius Prefix Sum)",
+      "// ============================================================================",
+      "//  Trigger    : cp-min25-mertens",
+      "//  Guide      : Calculates Mertens function M(n) = sum_{i=1}^n mu(i) in",
+      "//               O(n^(3/4) / log n) time and O(sqrt(n)) space via Min_25",
+      "//               Sieve.",
+      "// ============================================================================",
+      "",
       "// Min_25 Sieve: computes Mertens function M(n) = sum_{i=1}^n mu(i) in O(n^(3/4) / log n) time and O(sqrt(n)) space",
       "using ll = long long;",
       "",
@@ -185,6 +202,14 @@
   "Min_25 Sieve (Prime Power Sums P_s)": {
     "prefix": "cp-min25-prime-sum",
     "body": [
+      "// ============================================================================",
+      "//  Min_25 Sieve (Prime Power Sums P_s)",
+      "// ============================================================================",
+      "//  Trigger    : cp-min25-prime-sum",
+      "//  Guide      : Computes prime count pi(n) and sum of primes sum_{p <= n} p",
+      "//               for all quotient values in O(n^(3/4) / log n) time.",
+      "// ============================================================================",
+      "",
       "// Min_25 Prime Sums: computes pi(n) and sum_{p <= n} p in O(n^(3/4) / log n) time and O(sqrt(n)) space",
       "using ll = long long;",
       "",

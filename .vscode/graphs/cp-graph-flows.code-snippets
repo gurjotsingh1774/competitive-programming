@@ -1,10 +1,21 @@
 {
-  "Dinic\u2019s Algorithm (Max Flow & Min Cut)": {
+  "Dinic’s Algorithm (Max Flow & Min Cut)": {
     "prefix": [
       "cp-dinic",
       "cp-maxflow"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Dinic’s Algorithm (Max Flow & Min Cut)",
+      "// ============================================================================",
+      "//  Trigger    : cp-dinic, cp-maxflow",
+      "//  Guide      : Computes maximum flow using BFS level graphs and DFS",
+      "//               blocking flows with current-arc optimization. -",
+      "//               flow_on(id): Returns the flow passed on edge id. -",
+      "//               min_cut_side(s): Marks all vertices reachable from source s",
+      "//               in th...",
+      "// ============================================================================",
+      "",
       "template <class T = long long> struct Dinic {",
       "    struct E { int to; T cap; };",
       "    int n;",
@@ -73,6 +84,16 @@
       "cp-min-cost-flow"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Min-Cost Max-Flow (SPFA)",
+      "// ============================================================================",
+      "//  Trigger    : cp-mcmf, cp-min-cost-flow",
+      "//  Guide      : Finds maximum flow that minimizes total cost using",
+      "//               successive shortest path augmentation via SPFA. Allows",
+      "//               negative edge costs (provided no negative cycles exist).",
+      "//  Complexity : Time Complexity: O(F · V E) where",
+      "// ============================================================================",
+      "",
       "template <class F = long long, class C = long long> struct MinCostFlow {",
       "    struct E { int to; F cap; C cost; };",
       "    int n;",
@@ -112,7 +133,7 @@
       "    }",
       "};"
     ],
-    "description": "Finds maximum flow that minimizes total cost using successive shortest path augmentation via SPFA. Allows negative edge costs (provided no negative cycles exist). | Complexity: - **Time Complexity:** O(F \u00b7 V E) where ..."
+    "description": "Finds maximum flow that minimizes total cost using successive shortest path augmentation via SPFA. Allows negative edge costs (provided no negative cycles exist). | Complexity: - **Time Complexity:** O(F · V E) where ..."
   },
   "Hopcroft-Karp (Maximum Bipartite Matching)": {
     "prefix": [
@@ -120,6 +141,16 @@
       "cp-bipartite-matching"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Hopcroft-Karp (Maximum Bipartite Matching)",
+      "// ============================================================================",
+      "//  Trigger    : cp-hopcroft-karp, cp-bipartite-matching",
+      "//  Guide      : Computes the maximum cardinality matching in an unweighted",
+      "//               bipartite graph. Alternating BFS level construction and",
+      "//               multi-path DFS yields an O(E \\sqrt{V}) runtime, making it",
+      "//               dramatically faster than standard Dinic for ...",
+      "// ============================================================================",
+      "",
       "// Left partition vertices 0..nl-1, Right partition vertices 0..nr-1.",
       "struct HopcroftKarp {",
       "    int nl, nr;",

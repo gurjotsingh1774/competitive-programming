@@ -5,6 +5,14 @@
       "cp-pbds-set"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Policy-Based Ordered Set (PBDS)",
+      "// ============================================================================",
+      "//  Trigger    : cp-pbds, cp-pbds-set",
+      "//  Guide      : GNU PBDS Order-Statistics Tree with O(log n) 0-indexed",
+      "//               find_by_order and order_of_key rank queries.",
+      "// ============================================================================",
+      "",
       "#include<ext/pb_ds/assoc_container.hpp>",
       "#include<ext/pb_ds/tree_policy.hpp>",
       "",
@@ -36,6 +44,9 @@
       "cp-pbds-init"
     ],
     "body": [
+      "// [PBDS: Instantiate Set] (cp-pbds-init)",
+      "// Guide: Instantiate GNU PBDS ordered set (unique keys, 0-indexed rank and",
+      "//        k-th queries).",
       "pbds_set<${1:int}> ${2:s};  // Unique elements, ascending order",
       "// ${2:s}.insert(x); ${2:s}.order_of_key(x) [0-indexed rank]; *${2:s}.find_by_order(k) [0-indexed];"
     ],
@@ -46,6 +57,8 @@
       "cp-pbds-multiset-init"
     ],
     "body": [
+      "// [PBDS: Instantiate Multiset] (cp-pbds-multiset-init)",
+      "// Guide: Instantiate GNU PBDS ordered multiset with duplicate support.",
       "pbds_multiset<${1:int}> ${2:ms};  // Duplicates allowed, ascending order",
       "// Erase ONE copy safely: ${2:ms}.erase(${2:ms}.find_by_order(${2:ms}.order_of_key(${3:x})));",
       "// ${2:ms}.order_of_key(x) [0-indexed rank]; *${2:ms}.find_by_order(k) [0-indexed];"
@@ -57,6 +70,8 @@
       "cp-pbds-kth"
     ],
     "body": [
+      "// [PBDS: k-th Element Query] (cp-pbds-kth)",
+      "// Guide: Query k-th smallest element (0-indexed) via PBDS.",
       "*${1:s}.find_by_order(${2:k})  // 0-indexed k-th smallest element (requires 0 <= k < ${1:s}.size())"
     ],
     "description": "Query k-th smallest element (0-indexed) via PBDS."
@@ -67,6 +82,8 @@
       "cp-pbds-rank"
     ],
     "body": [
+      "// [PBDS: Order of Key (Rank)] (cp-pbds-order, cp-pbds-rank)",
+      "// Guide: Query 0-indexed rank (number of elements strictly < x) via PBDS.",
       "${1:s}.order_of_key(${2:x})  // 0-indexed rank: count of elements strictly < x"
     ],
     "description": "Query 0-indexed rank (number of elements strictly < x) via PBDS."
@@ -77,6 +94,9 @@
       "cp-pbds-erase-one"
     ],
     "body": [
+      "// [PBDS Multiset: Safe Erase One Element] (cp-pbds-safe-erase, cp-pbds-erase-one)",
+      "// Guide: Safely erases one copy of an element from GNU PBDS multiset by",
+      "//        iterator.",
       "// Safely erases ONE copy of x from pbds_multiset (s.erase(x) is broken in pb_ds)",
       "auto ${1:it} = ${2:ms}.find_by_order(${2:ms}.order_of_key(${3:x}));",
       "if (${1:it} != ${2:ms}.end() && *${1:it} == ${3:x}) {",
@@ -90,6 +110,14 @@
       "cp-pbds-pair-multiset"
     ],
     "body": [
+      "// ============================================================================",
+      "//  PBDS Multiset via Pairs (Safer Multiset Simulation)",
+      "// ============================================================================",
+      "//  Trigger    : cp-pbds-pair-multiset",
+      "//  Guide      : Simulate an ordered multiset safely using",
+      "//               pbds_set<pair<int, int>> with unique timestamps.",
+      "// ============================================================================",
+      "",
       "// Simulating multiset via ordered_set of pairs with unique IDs (avoids pb_ds less_equal bugs)",
       "pbds_set<pair<int, int>> ${1:s};",
       "int ${2:id} = 0;",
@@ -111,6 +139,9 @@
       "cp-inversion-pbds"
     ],
     "body": [
+      "// [PBDS: Inversion Counting] (cp-pbds-inversions, cp-inversion-pbds)",
+      "// Guide: Counts array inversions in O(n log n) using GNU PBDS pair ordered",
+      "//        set.",
       "// Counts inversions in array a of size n using PBDS pair ordered set in O(n log n)",
       "pbds_set<pair<int, int>> ${1:s};",
       "long long ${2:inv} = 0;",

@@ -5,6 +5,14 @@
       "cp-binary-heap"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Binary Heap (Min / Max Heap)",
+      "// ============================================================================",
+      "//  Trigger    : cp-heap, cp-binary-heap",
+      "//  Guide      : Binary Heap stored in 0-indexed array with O(log n)",
+      "//               push/pop and O(1) top.",
+      "// ============================================================================",
+      "",
       "#include<vector>",
       "#include<stdexcept>",
       "#include<algorithm>",
@@ -89,6 +97,8 @@
       "cp-heap-min"
     ],
     "body": [
+      "// [BinaryHeap: Instantiate Min-Heap] (cp-heap-min)",
+      "// Guide: Instantiate 0-indexed Binary Min-Heap.",
       "BinaryHeap<${1:long long}, std::less<${1:long long}>> ${2:min_heap};",
       "// ${2:min_heap}.push(x); T min_val = ${2:min_heap}.top(); ${2:min_heap}.pop();"
     ],
@@ -99,6 +109,8 @@
       "cp-heap-max"
     ],
     "body": [
+      "// [BinaryHeap: Instantiate Max-Heap] (cp-heap-max)",
+      "// Guide: Instantiate 0-indexed Binary Max-Heap.",
       "BinaryHeap<${1:long long}, std::greater<${1:long long}>> ${2:max_heap};",
       "// ${2:max_heap}.push(x); T max_val = ${2:max_heap}.top(); ${2:max_heap}.pop();"
     ],

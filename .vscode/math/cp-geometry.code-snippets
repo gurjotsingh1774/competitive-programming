@@ -2,6 +2,14 @@
   "Integer Points & Vector Operations": {
     "prefix": "cp-geom-point-2d",
     "body": [
+      "// ============================================================================",
+      "//  Integer Points & Vector Operations",
+      "// ============================================================================",
+      "//  Trigger    : cp-geom-point-2d",
+      "//  Guide      : Integer-exact 2D point struct with dot product, cross",
+      "//               product, orientation test, and distance.",
+      "// ============================================================================",
+      "",
       "struct Pt {",
       "    ll x = 0, y = 0;",
       "    Pt() {}",
@@ -20,9 +28,17 @@
     ],
     "description": "Integer-exact 2D point struct with dot product, cross product, orientation test, and distance."
   },
-  "Convex Hull (Andrew\u2019s Monotone Chain)": {
+  "Convex Hull (Andrew’s Monotone Chain)": {
     "prefix": "cp-geom-convex-hull",
     "body": [
+      "// ============================================================================",
+      "//  Convex Hull (Andrew’s Monotone Chain)",
+      "// ============================================================================",
+      "//  Trigger    : cp-geom-convex-hull",
+      "//  Guide      : Andrew’s monotone chain convex hull algorithm sorting",
+      "//               points in O(n log n) time.",
+      "// ============================================================================",
+      "",
       "// Returns counter-clockwise hull, lowest-leftmost first. No collinear points.",
       "inline vector<Pt> convex_hull(vector<Pt> p) {",
       "    sort(p.begin(), p.end());",
@@ -43,11 +59,14 @@
       "    return h;",
       "}"
     ],
-    "description": "Andrew\u2019s monotone chain convex hull algorithm sorting points in O(n log n) time."
+    "description": "Andrew’s monotone chain convex hull algorithm sorting points in O(n log n) time."
   },
   "Polygon Area (Shoelace Formula)": {
     "prefix": "cp-geom-shoelace",
     "body": [
+      "// [Polygon Area (Shoelace Formula)] (cp-geom-shoelace)",
+      "// Guide: Computes 2 * signed area of a simple polygon via the Shoelace formula",
+      "//        in O(n) time.",
       "// Twice the signed area (positive for counter-clockwise polygons).",
       "inline ll polygon_area2(const vector<Pt> &p) {",
       "    ll s = 0;",
@@ -61,6 +80,14 @@
   "Segment Intersection & Collinearity": {
     "prefix": "cp-geom-intersect",
     "body": [
+      "// ============================================================================",
+      "//  Segment Intersection & Collinearity",
+      "// ============================================================================",
+      "//  Trigger    : cp-geom-intersect",
+      "//  Guide      : Determines if closed segments [a, b] and [c, d] intersect",
+      "//               (including collinear cases) in O(1).",
+      "// ============================================================================",
+      "",
       "inline bool on_segment(Pt a, Pt b, Pt p) {",
       "    return cross(a, b, p) == 0 &&",
       "           min(a.x, b.x) <= p.x && p.x <= max(a.x, b.x) &&",
@@ -81,6 +108,14 @@
   "Point in Polygon (Ray Casting)": {
     "prefix": "cp-geom-pip",
     "body": [
+      "// ============================================================================",
+      "//  Point in Polygon (Ray Casting)",
+      "// ============================================================================",
+      "//  Trigger    : cp-geom-pip",
+      "//  Guide      : Tests whether point p is outside (0), on boundary (1), or",
+      "//               inside (2) polygon in O(n) time.",
+      "// ============================================================================",
+      "",
       "inline int point_in_polygon(const vector<Pt> &poly, Pt p) {",
       "    bool in = false;",
       "    int n = poly.size();",
@@ -100,6 +135,14 @@
   "Closest Pair of Points (Sweep-line)": {
     "prefix": "cp-geom-closest-pair",
     "body": [
+      "// ============================================================================",
+      "//  Closest Pair of Points (Sweep-line)",
+      "// ============================================================================",
+      "//  Trigger    : cp-geom-closest-pair",
+      "//  Guide      : Finds minimum Euclidean squared distance between all pairs",
+      "//               in O(n log n) via sweep-line.",
+      "// ============================================================================",
+      "",
       "inline ll closest_pair_dist2(vector<Pt> p) {",
       "    sort(p.begin(), p.end());",
       "    ll best = LLONG_MAX;",
@@ -125,6 +168,14 @@
   "Jarvis March (Gift Wrapping Algorithm)": {
     "prefix": "cp-geom-jarvis-march",
     "body": [
+      "// ============================================================================",
+      "//  Jarvis March (Gift Wrapping Algorithm)",
+      "// ============================================================================",
+      "//  Trigger    : cp-geom-jarvis-march",
+      "//  Guide      : Computes convex hull in O(n * h) time where h is the number",
+      "//               of vertices on the hull.",
+      "// ============================================================================",
+      "",
       "vector<Pt> jarvisMarch(vector<Pt> points) {",
       "    int n = points.size();",
       "    if (n <= 2) return points;",
@@ -155,6 +206,14 @@
   "Graham Scan Convex Hull": {
     "prefix": "cp-geom-graham-scan",
     "body": [
+      "// ============================================================================",
+      "//  Graham Scan Convex Hull",
+      "// ============================================================================",
+      "//  Trigger    : cp-geom-graham-scan",
+      "//  Guide      : Finds convex hull via radial angle sorting from pivot and",
+      "//               single-pass stack in O(n log n).",
+      "// ============================================================================",
+      "",
       "vector<Pt> grahamScan(vector<Pt> pts) {",
       "    int n = pts.size();",
       "    if (n <= 2) return pts;",

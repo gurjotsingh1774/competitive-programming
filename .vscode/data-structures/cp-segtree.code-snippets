@@ -5,6 +5,15 @@
       "cp-seg"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Segment Tree (Iterative, Monoid)",
+      "// ============================================================================",
+      "//  Trigger    : cp-segtree, cp-seg",
+      "//  Guide      : Iterative segment tree for any monoid (0-indexed indices,",
+      "//               half-open ranges [l, r)). All point updates and range",
+      "//               queries in O(log n).",
+      "// ============================================================================",
+      "",
       "// Iterative bottom-up segment tree over any monoid (associative `combine` + `identity`).",
       "// Indices are 0-indexed, ranges are half-open [l, r). Non-commutative ops are handled correctly.",
       "template <class T, class Op> struct SegTree {",
@@ -54,6 +63,8 @@
       "cp-seg-sum"
     ],
     "body": [
+      "// [SegTree: Sum] (cp-seg-sum)",
+      "// Guide: Instantiate SegTree for range sum (0-indexed [l, r)).",
       "SegTree<${1:long long}, plus<${1}>> ${2:seg}(${3:a}, 0, plus<${1}>());  // ${3}: size n or 0-indexed vector",
       "// ${2}.point_update(i, x); ${2}.range_query(l, r) [0-indexed [l, r));"
     ],
@@ -64,6 +75,9 @@
       "cp-seg-min"
     ],
     "body": [
+      "// [SegTree: Min] (cp-seg-min)",
+      "// Guide: Instantiate SegTree for range minimum (identity = numeric_limits max,",
+      "//        0-indexed [l, r)).",
       "auto ${1:min_op} = [](${2:long long} x, ${2} y) { return min(x, y); };",
       "SegTree<${2}, decltype(${1})> ${3:seg}(${4:a}, numeric_limits<${2}>::max(), ${1});  // ${4}: size n or 0-indexed vector",
       "// ${3}.point_set(i, x); ${3}.range_query(l, r) [0-indexed [l, r));"
@@ -75,6 +89,9 @@
       "cp-seg-max"
     ],
     "body": [
+      "// [SegTree: Max] (cp-seg-max)",
+      "// Guide: Instantiate SegTree for range maximum (identity = numeric_limits",
+      "//        lowest, 0-indexed [l, r)).",
       "auto ${1:max_op} = [](${2:long long} x, ${2} y) { return max(x, y); };",
       "SegTree<${2}, decltype(${1})> ${3:seg}(${4:a}, numeric_limits<${2}>::lowest(), ${1});  // ${4}: size n or 0-indexed vector",
       "// ${3}.point_set(i, x); ${3}.range_query(l, r) [0-indexed [l, r));"
@@ -86,6 +103,8 @@
       "cp-seg-gcd"
     ],
     "body": [
+      "// [SegTree: GCD] (cp-seg-gcd)",
+      "// Guide: Instantiate SegTree for range gcd (identity = 0, 0-indexed [l, r)).",
       "auto ${1:gcd_op} = [](${2:long long} x, ${2} y) { return gcd(x, y); };",
       "SegTree<${2}, decltype(${1})> ${3:seg}(${4:a}, 0, ${1});  // ${4}: size n or 0-indexed vector",
       "// ${3}.point_set(i, x); ${3}.range_query(l, r) [0-indexed [l, r));"
@@ -97,6 +116,8 @@
       "cp-seg-xor"
     ],
     "body": [
+      "// [SegTree: XOR] (cp-seg-xor)",
+      "// Guide: Instantiate SegTree for range xor (identity = 0, 0-indexed [l, r)).",
       "SegTree<${1:long long}, bit_xor<${1}>> ${2:seg}(${3:a}, 0, bit_xor<${1}>());  // ${3}: size n or 0-indexed vector",
       "// ${2}.point_update(i, x); ${2}.range_query(l, r) [0-indexed [l, r));"
     ],
@@ -107,6 +128,8 @@
       "cp-seg-mulmod"
     ],
     "body": [
+      "// [SegTree: Product mod] (cp-seg-mulmod)",
+      "// Guide: Instantiate SegTree for range product modulo MOD_VALUE.",
       "auto ${1:mul_op} = [](long long x, long long y) { return x * y % MOD_VALUE; };",
       "SegTree<long long, decltype(${1})> ${2:seg}(${3:a}, 1, ${1});  // ${3}: size n or 0-indexed vector",
       "// ${2}.point_set(i, x); ${2}.range_query(l, r) [0-indexed [l, r));"
@@ -118,6 +141,9 @@
       "cp-seg-minidx"
     ],
     "body": [
+      "// [SegTree: Min with index] (cp-seg-minidx)",
+      "// Guide: SegTree storing (value, index) pairs: range min and its 0-indexed",
+      "//        index.",
       "using ${1:Node} = pair<${2:long long}, int>;  // (value, 0-indexed index)",
       "auto ${3:argmin_op} = [](${1} x, ${1} y) { return min(x, y); };",
       "SegTree<${1}, decltype(${3})> ${4:seg}(${5:n}, ${1}(numeric_limits<${2}>::max(), -1), ${3});",
@@ -131,6 +157,9 @@
       "cp-seg-maxidx"
     ],
     "body": [
+      "// [SegTree: Max with index] (cp-seg-maxidx)",
+      "// Guide: SegTree storing (value, -index) pairs: range max and its 0-indexed",
+      "//        index.",
       "using ${1:Node} = pair<${2:long long}, int>;  // (value, -index) so ties resolve to smaller index",
       "auto ${3:argmax_op} = [](${1} x, ${1} y) { return max(x, y); };",
       "SegTree<${1}, decltype(${3})> ${4:seg}(${5:n}, ${1}(numeric_limits<${2}>::lowest(), 0), ${3});",
@@ -144,6 +173,9 @@
       "cp-seg-custom"
     ],
     "body": [
+      "// [SegTree: Custom monoid] (cp-seg-custom)",
+      "// Guide: Skeleton for SegTree with custom node struct and merge lambda",
+      "//        (0-indexed interface).",
       "struct ${1:Node} { ${2:long long} ${3:val}; };",
       "auto ${4:merge_op} = [](const ${1} &x, const ${1} &y) { return ${1}{ $0 }; };",
       "SegTree<${1}, decltype(${4})> ${5:seg}(${6:n}, ${1}{}, ${4});  // identity ${1}{} must satisfy merge(id, x) == x"

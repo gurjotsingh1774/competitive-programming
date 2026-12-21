@@ -5,6 +5,14 @@
       "cp-linked-list"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Singly Linked List",
+      "// ============================================================================",
+      "//  Trigger    : cp-singly-linked-list, cp-linked-list",
+      "//  Guide      : Singly Linked List supporting O(1) push_front, pop_front,",
+      "//               and in-place reversal.",
+      "// ============================================================================",
+      "",
       "#include<iostream>",
       "#include<vector>",
       "",
@@ -113,6 +121,14 @@
       "cp-doubly-linked-list"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Doubly Linked List",
+      "// ============================================================================",
+      "//  Trigger    : cp-doubly-linked-list",
+      "//  Guide      : Doubly Linked List supporting O(1) insertion and deletion",
+      "//               at both front and back.",
+      "// ============================================================================",
+      "",
       "#include<iostream>",
       "",
       "template <typename T>",
@@ -202,6 +218,14 @@
       "cp-circular-linked-list"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Circular Linked List",
+      "// ============================================================================",
+      "//  Trigger    : cp-circular-linked-list",
+      "//  Guide      : Circular Linked List where the last node points back to the",
+      "//               first node (ideal for round-robin simulation).",
+      "// ============================================================================",
+      "",
       "#include<iostream>",
       "",
       "template <typename T>",
@@ -274,6 +298,14 @@
       "cp-stack-list"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Linked List Stack",
+      "// ============================================================================",
+      "//  Trigger    : cp-list-stack, cp-stack-list",
+      "//  Guide      : Linked-list based stack implementation with O(1) push, pop,",
+      "//               and top operations.",
+      "// ============================================================================",
+      "",
       "#include<stdexcept>",
       "",
       "template <typename T>",

@@ -10,6 +10,17 @@
       "cp-ordered-multiset"
     ],
     "body": [
+      "// ============================================================================",
+      "//  OrderedTree (Treap-based Portable Ordered Set & Multiset)",
+      "// ============================================================================",
+      "//  Trigger    : cp-ordered-tree, cp-portable-ordered-set, cp-treap-ost, cp-ost, cp-ordered-set-treap, cp-ordered-set, cp-ordered-multiset",
+      "//  Guide      : Portable order-statistic tree (randomized Treap with",
+      "//               subtree sizes). Works on any C++17 compiler (GCC, Clang,",
+      "//               MSVC) without PBDS. Expected O(log n) order_of_key,",
+      "//               find_by_order, lower_bound, upper_bound, count, insert, and",
+      "//               erase.",
+      "// ============================================================================",
+      "",
       "// Portable order-statistic tree (randomized treap with subtree sizes).",
       "// Works on any C++17 compiler: GCC, Clang, MSVC. No pb_ds needed.",
       "//",
@@ -253,6 +264,9 @@
       "cp-ordered-set-init"
     ],
     "body": [
+      "// [OrderedSet: Instantiate (Ascending)] (cp-os-init, cp-ordered-set-init)",
+      "// Guide: Instantiate a portable ordered_set (unique elements, ascending",
+      "//        order).",
       "ordered_set<${1:int}> ${2:s};  // Unique keys, ascending order",
       "// ${2}.insert(x); ${2}.erase(x); ${2}.order_of_key(x) [0-indexed rank]; ${2}.find_by_order(k) [0-indexed]; ${2}.lower_bound(x);"
     ],
@@ -264,6 +278,9 @@
       "cp-ordered-multiset-init"
     ],
     "body": [
+      "// [OrderedMultiset: Instantiate (Ascending)] (cp-oms-init, cp-ordered-multiset-init)",
+      "// Guide: Instantiate a portable ordered_multiset (duplicates allowed,",
+      "//        ascending order; erase(x) removes ONE copy safely).",
       "ordered_multiset<${1:int}> ${2:ms};  // Duplicates allowed, ascending order",
       "// ${2}.insert(x); ${2}.erase(x); // erases ONE copy safely",
       "// ${2}.eraseAll(x); ${2}.count(x); ${2}.order_of_key(x) [0-indexed rank]; ${2}.find_by_order(k) [0-indexed];"
@@ -276,6 +293,9 @@
       "cp-ordered-set-desc"
     ],
     "body": [
+      "// [OrderedSet: Instantiate (Descending)] (cp-os-desc-init, cp-ordered-set-desc)",
+      "// Guide: Instantiate a portable ordered_set with descending order",
+      "//        (greater<T>).",
       "OrderedTree<${1:int}, greater<${1:int}>> ${2:s_desc};  // Unique keys, descending order",
       "// ${2}.insert(x); ${2}.erase(x); ${2}.order_of_key(x) [0-indexed rank]; ${2}.find_by_order(k) [0-indexed];"
     ],
@@ -287,6 +307,9 @@
       "cp-ordered-multiset-desc"
     ],
     "body": [
+      "// [OrderedMultiset: Instantiate (Descending)] (cp-oms-desc-init, cp-ordered-multiset-desc)",
+      "// Guide: Instantiate a portable ordered_multiset with descending order",
+      "//        (greater_equal<T>).",
       "OrderedTree<${1:int}, greater_equal<${1:int}>> ${2:ms_desc};  // Duplicates allowed, descending order",
       "// ${2}.insert(x); ${2}.erase(x); // erases ONE copy safely",
       "// ${2}.eraseAll(x); ${2}.count(x); ${2}.order_of_key(x) [0-indexed rank]; ${2}.find_by_order(k) [0-indexed];"
@@ -299,6 +322,9 @@
       "cp-ordered-set-pair"
     ],
     "body": [
+      "// [OrderedSet: Pair / Custom Key] (cp-os-pair-init, cp-ordered-set-pair)",
+      "// Guide: Instantiate a portable ordered_set of pairs for distinct (value, id)",
+      "//        indexing.",
       "ordered_set<pair<${1:int}, ${2:int}>> ${3:s_pair};  // (value, id) for distinct indexing",
       "// ${3}.insert({${4:val}, ${5:id}}); ${3}.order_of_key({${6:x}, -1}) [0-indexed count < x];"
     ],
@@ -310,6 +336,8 @@
       "cp-order-of-key"
     ],
     "body": [
+      "// [OrderedTree: Rank (order_of_key)] (cp-ost-order, cp-order-of-key)",
+      "// Guide: Count number of elements strictly smaller than x in O(log n).",
       "${1:s}.order_of_key(${2:x})  // 0-indexed rank: count of elements strictly < x"
     ],
     "description": "Count number of elements strictly smaller than x in O(log n)."
@@ -320,6 +348,8 @@
       "cp-find-by-order"
     ],
     "body": [
+      "// [OrderedTree: k-th Element (find_by_order)] (cp-ost-kth, cp-find-by-order)",
+      "// Guide: Query k-th smallest element (0-indexed) in O(log n).",
       "${1:s}.find_by_order(${2:k})  // k-th smallest element, 0-indexed. Requires 0 <= k < ${1:s}.size()"
     ],
     "description": "Query k-th smallest element (0-indexed) in O(log n)."
@@ -330,6 +360,9 @@
       "cp-ost-lower-bound"
     ],
     "body": [
+      "// [OrderedTree: Lower Bound Query] (cp-ost-lb, cp-ost-lower-bound)",
+      "// Guide: Smallest element >= x as optional<T> (or nullopt if none) in O(log",
+      "//        n).",
       "if (auto ${1:opt} = ${2:s}.lower_bound(${3:x}); ${1:opt}) {  // Smallest element >= x (0-indexed lookup)",
       "    ${4:auto val = *${1:opt};}",
       "}"
@@ -342,6 +375,8 @@
       "cp-ost-upper-bound"
     ],
     "body": [
+      "// [OrderedTree: Upper Bound Query] (cp-ost-ub, cp-ost-upper-bound)",
+      "// Guide: Smallest element > x as optional<T> (or nullopt if none) in O(log n).",
       "if (auto ${1:opt} = ${2:s}.upper_bound(${3:x}); ${1:opt}) {  // Smallest element > x (0-indexed lookup)",
       "    ${4:auto val = *${1:opt};}",
       "}"
@@ -353,6 +388,9 @@
       "cp-ost-to-vector"
     ],
     "body": [
+      "// [OrderedTree: Sorted Vector Export] (cp-ost-to-vector)",
+      "// Guide: Export all elements of OrderedTree to a std::vector in sorted order",
+      "//        in O(n).",
       "vector<${1:int}> ${2:v} = ${3:s}.to_vector();  // 0-indexed vector of all elements in sorted order"
     ],
     "description": "Export all elements of OrderedTree to a std::vector in sorted order in O(n)."

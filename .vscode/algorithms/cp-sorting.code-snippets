@@ -5,6 +5,14 @@
       "cp-inversions"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Inversion Counting via Merge Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-inversion-counting, cp-inversions",
+      "//  Guide      : Counts total inverted pairs (0-indexed i < j with a[i] >",
+      "//               a[j]) in O(n log n) via merge sort.",
+      "// ============================================================================",
+      "",
       "// Counts total inverted pairs (0-indexed indices i < j with a[i] > a[j]); O(n log n)",
       "template <class T> long long inversion_count(vector<T> a) {",
       "    vector<T> buf(a.size());",
@@ -30,6 +38,14 @@
       "cp-selection-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Selection Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-selection-sort",
+      "//  Guide      : Selection Sort minimizing total swaps to O(n) with O(n^2)",
+      "//               comparisons on 0-indexed array.",
+      "// ============================================================================",
+      "",
       "// Sorts 0-indexed array arr in-place using Selection Sort; O(n^2) comparisons, O(n) swaps",
       "void selectionSort(vector<int>& arr) {",
       "    int n = arr.size();",
@@ -49,6 +65,14 @@
       "cp-insertion-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Insertion Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-insertion-sort",
+      "//  Guide      : Insertion Sort maintaining a sorted 0-indexed prefix;",
+      "//               highly efficient on small or nearly sorted arrays.",
+      "// ============================================================================",
+      "",
       "// Sorts 0-indexed array arr in-place using Insertion Sort; O(n) best, O(n^2) worst",
       "void insertionSort(vector<int>& arr) {",
       "    int n = arr.size();",
@@ -70,6 +94,13 @@
       "cp-bubble-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Bubble Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-bubble-sort",
+      "//  Guide      : Bubble Sort with early exit flag on 0-indexed array.",
+      "// ============================================================================",
+      "",
       "// Sorts 0-indexed array arr in-place using Bubble Sort with early exit flag; O(n) best, O(n^2) worst",
       "void bubbleSort(vector<int>& arr) {",
       "    int n = arr.size();",
@@ -92,6 +123,14 @@
       "cp-quick-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Quick Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-quick-sort",
+      "//  Guide      : Quick Sort using Lomuto partitioning on 0-indexed ranges",
+      "//               [low, high].",
+      "// ============================================================================",
+      "",
       "// Lomuto partition scheme for 0-indexed subarray [low, high]",
       "int partition(vector<int>& arr, int low, int high) {",
       "    int pivot = arr[high];",
@@ -122,6 +161,14 @@
       "cp-heap-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Heap Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-heap-sort",
+      "//  Guide      : In-place Heap Sort using 0-indexed array with guaranteed",
+      "//               O(n log n) worst-case time.",
+      "// ============================================================================",
+      "",
       "// Sifts down 0-indexed element at position i in heap of size n; O(log n)",
       "void heapify(vector<int>& arr, int n, int i) {",
       "    int largest = i;",
@@ -151,6 +198,14 @@
       "cp-merge-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Merge Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-merge-sort",
+      "//  Guide      : Stable Merge Sort on 0-indexed ranges [l, r] with",
+      "//               guaranteed O(n log n) runtime.",
+      "// ============================================================================",
+      "",
       "// Merges two sorted 0-indexed subarrays arr[l..m] and arr[m+1..r]; O(r - l)",
       "void merge(vector<int>& arr, int l, int m, int r) {",
       "    int n1 = m - l + 1, n2 = r - m;",
@@ -183,6 +238,14 @@
       "cp-counting-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Counting Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-counting-sort",
+      "//  Guide      : Stable Counting Sort for bounded integer ranges in O(n + K)",
+      "//               time.",
+      "// ============================================================================",
+      "",
       "// Non-comparison integer sorting for bounded range [minVal, maxVal]; O(n + range)",
       "void countingSort(vector<int>& arr) {",
       "    if (arr.empty()) return;",
@@ -207,6 +270,14 @@
       "cp-radix-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Radix Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-radix-sort",
+      "//  Guide      : Least Significant Digit (LSD) Radix Sort for non-negative",
+      "//               integers in O(d * n) time.",
+      "// ============================================================================",
+      "",
       "// Stable counting sort subroutine by digit exponent exp on 0-indexed array arr; O(n)",
       "void countSortForRadix(vector<int>& arr, int exp) {",
       "    vector<int> output(arr.size());",
@@ -235,6 +306,14 @@
       "cp-bucket-sort"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Bucket Sort",
+      "// ============================================================================",
+      "//  Trigger    : cp-bucket-sort",
+      "//  Guide      : Bucket Sort distributing floats into n uniform 0-indexed",
+      "//               buckets with O(n) average runtime.",
+      "// ============================================================================",
+      "",
       "// Distributes floating-point values into n uniform 0-indexed buckets [0, 1); average O(n)",
       "void bucketSort(vector<float>& arr) {",
       "    int n = arr.size();",

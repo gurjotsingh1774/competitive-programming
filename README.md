@@ -51,8 +51,9 @@ Designed for competitive programming on platforms like **Codeforces**, **AtCoder
 │   │   ├── cp-sorting.code-snippets
 │   │   ├── cp-strings.code-snippets
 │   │   └── cp-techniques.code-snippets
-│   ├── data-structures/                        # Advanced data structures (17 files, 126 snippets)
+│   ├── data-structures/                        # Advanced data structures (18 files, 130 snippets)
 │   │   ├── cp-advanced-trees.code-snippets
+│   │   ├── cp-cht.code-snippets
 │   │   ├── cp-dsu.code-snippets
 │   │   ├── cp-fenwick.code-snippets
 │   │   ├── cp-hash.code-snippets
@@ -69,11 +70,12 @@ Designed for competitive programming on platforms like **Codeforces**, **AtCoder
 │   │   ├── cp-sparse-table.code-snippets
 │   │   ├── cp-stack.code-snippets
 │   │   └── cp-trie.code-snippets
-│   ├── graphs/                                 # Graph theory & trees (4 files, 26 snippets)
+│   ├── graphs/                                 # Graph theory & trees (5 files, 43 snippets)
 │   │   ├── cp-graph-connectivity.code-snippets
 │   │   ├── cp-graph-flows.code-snippets
 │   │   ├── cp-graph-paths.code-snippets
-│   │   └── cp-graph-trees.code-snippets
+│   │   ├── cp-graph-trees.code-snippets
+│   │   └── cp-graph-utilities.code-snippets
 │   ├── math/                                   # Number theory, algebra, polynomials, geometry (11 files, 95 snippets)
 │   │   ├── cp-algebra.code-snippets
 │   │   ├── cp-combinatorics.code-snippets
@@ -245,6 +247,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
 | | [cp-strings.code-snippets](.vscode/algorithms/cp-strings.code-snippets) | **9** | KMP, Z-Algorithm, Manacher’s palindrome radii, Collision-Resistant Rolling Hash, Suffix Array + LCP, Aho-Corasick. |
 | | [cp-techniques.code-snippets](.vscode/algorithms/cp-techniques.code-snippets) | **10** | Coordinate compression (`Compressor`), 2D prefix sums, Kadane's max subarray, sliding window, submask iteration. |
 | **Data Structures** | [cp-advanced-trees.code-snippets](.vscode/data-structures/cp-advanced-trees.code-snippets) | **3** | Binary Search Tree (BST), AVL Tree (self-balancing), Red-Black Tree. |
+| | [cp-cht.code-snippets](.vscode/data-structures/cp-cht.code-snippets) | **5** | Single unified `__int128` overflow-safe Dynamic Convex Hull Trick (`is_bad`), min/max initializers, and DP skeletons. |
 | | [cp-dsu.code-snippets](.vscode/data-structures/cp-dsu.code-snippets) | **6** | Standard DSU (rank/size), Rollback DSU (offline dynamic connectivity), Weighted Potential DSU. |
 | | [cp-fenwick.code-snippets](.vscode/data-structures/cp-fenwick.code-snippets) | **6** | Standard 1D Fenwick Tree (BIT), Range-Add Range-Sum BIT, 2D Fenwick Tree (BIT2D). |
 | | [cp-hash.code-snippets](.vscode/data-structures/cp-hash.code-snippets) | **8** | Ultra-Fast PBDS `gp_hash_table` (`fast_hash_table`, `fast_hash_set`) with `chash`, Separate Chaining, `splitmix64` hash. |
@@ -265,6 +268,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
 | | [cp-graph-flows.code-snippets](.vscode/graphs/cp-graph-flows.code-snippets) | **3** | Dinic Max Flow & Min Cut, Min-Cost Max-Flow (SPFA), Hopcroft-Karp Maximum Matching. |
 | | [cp-graph-paths.code-snippets](.vscode/graphs/cp-graph-paths.code-snippets) | **9** | BFS, Dijkstra, 0-1 BFS, Bellman-Ford, Floyd-Warshall, Kahn Topological Sort, Bipartite Coloring. |
 | | [cp-graph-trees.code-snippets](.vscode/graphs/cp-graph-trees.code-snippets) | **5** | Heavy-Light Decomposition (HLD), Centroid Decomposition, LCA (Binary Lifting), Euler Tour. |
+| | [cp-graph-utilities.code-snippets](.vscode/graphs/cp-graph-utilities.code-snippets) | **17** | Unweighted/weighted/edge-ID builders, Forward-Star, CSR, degrees, reverse, clean, components, cycle detection, Hierholzer Eulerian trail, Functional Graph, condensation DAG, iterative Tree Basics, Virtual Tree, multi-BFS, grid helper. |
 | **Math** | [cp-algebra.code-snippets](.vscode/math/cp-algebra.code-snippets) | **3** | Linear XOR Basis over $\text{GF}(2)$, Matrix Exponentiation, Gaussian Elimination over $\mathbb{Z}_p$. |
 | | [cp-polynomials.code-snippets](.vscode/math/cp-polynomials.code-snippets) | **11** | NTT mod 998244353, Any-Mod MTT ($10^9+7$), Complex FFT, Series Inversion, Bostan-Mori, Lagrange, String Wildcards. |
 | | [cp-combinatorics.code-snippets](.vscode/math/cp-combinatorics.code-snippets) | **23** | Binomial coefficients ($nCr \bmod m$ prime/composite, Lucas, Granville), Catalan ($C_n$, $k$-fold Convolution), Legendre, PIE, Derangements, Divisor DP, Contribution, Product Trick, Binomial Sums (Mo's, Congruence, NTT). |
@@ -274,7 +278,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
 | | [cp-mobius-harmonic.code-snippets](.vscode/math/cp-mobius-harmonic.code-snippets) | **7** | Linear Sieve for $\phi$ and $\mu$, Harmonic Lemma quotient chunking ($O(\sqrt{N})$), Mertens function. |
 | | [cp-modular-arithmetic.code-snippets](.vscode/math/cp-modular-arithmetic.code-snippets) | **12** | Modular Integer (`mint`), Modular Exponentiation, Modular Inverse, Wilson's Theorem, CRT, Baby-Step Giant-Step, Tonelli-Shanks. |
 | | [cp-primes-sieves.code-snippets](.vscode/math/cp-primes-sieves.code-snippets) | **8** | Sieve of Eratosthenes, Linear Sieve (SPF), Segmented Sieve, Deterministic 64-bit Miller-Rabin, Pollard's Rho. |
-| **Total** | **37 Files** | **292** | **100% Modern C++17/20, Zero Compilation Warnings** |
+| **Total** | **41 Files** | **321** | **100% Modern C++17/20, Commented Guides First** |
 
 ---
 
@@ -328,7 +332,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
 </details>
 
 <details>
-<summary><b>3. Advanced Data Structures (17 files, 126 snippets)</b></summary>
+<summary><b>3. Advanced Data Structures (18 files, 130 snippets)</b></summary>
 
 - **Segment Trees & Variations (`cp-segtree`, `cp-lazy-segtree`, `cp-lichao-tree`)**:
   - `cp-segtree`: Iterative Point-Update Range-Query Monoid Segment Tree (Sum, Min, Max, GCD).
@@ -365,7 +369,7 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
 </details>
 
 <details>
-<summary><b>4. Graph Theory & Trees (4 files, 26 snippets)</b></summary>
+<summary><b>4. Graph Theory & Trees (5 files, 43 snippets)</b></summary>
 
 - **Shortest Paths & Traversals (`cp-graph-paths`)**:
   - `cp-bfs`: Queue-based BFS for unweighted graphs.
@@ -390,6 +394,12 @@ Complete coverage of advanced modular arithmetic, linear algebra, and discrete t
   - `cp-centroid-decomp`: Centroid Decomposition for path queries on trees.
   - `cp-lca`: Binary lifting Lowest Common Ancestor with tree distance queries.
   - `cp-euler-tour`: Tree flattening into 1D interval representation.
+- **Graph Utilities & Representations (`cp-graph-utilities`)**:
+  - `cp-adj-unweighted`, `cp-adj-weighted`, `cp-adj-edge-id`: Directed/undirected adjacency list builders and edge-ID graph.
+  - `cp-forward-star`, `cp-csr-graph`: Flat forward-star (`head`/`to`/`nxt`) and Compressed Sparse Row (CSR) static graphs.
+  - `cp-graph-degrees`, `cp-graph-reverse`, `cp-graph-clean`: In/out degrees, sources/sinks, transpose graph, self-loop & parallel edge cleaner.
+  - `cp-graph-components`, `cp-cycle-detect`, `cp-eulerian-path`, `cp-functional-graph`, `cp-condensation-graph`: Iterative components, cycle recovery, Hierholzer Eulerian path/circuit, functional graph binary lifting, condensation DAG.
+  - `cp-tree-basics`, `cp-virtual-tree`, `cp-multi-bfs`, `cp-grid-utils`: Iterative tree preprocessing, virtual tree builder, multi-source BFS + path recovery, 2D grid flattening.
 
 </details>
 

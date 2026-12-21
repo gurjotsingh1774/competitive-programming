@@ -5,6 +5,14 @@
       "cp-lichao-tree"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Li Chao Tree",
+      "// ============================================================================",
+      "//  Trigger    : cp-li-chao, cp-lichao-tree",
+      "//  Guide      : Li Chao Segment Tree for dynamic line insertion y = m*x + b",
+      "//               and minimum/maximum evaluation at x in O(log C).",
+      "// ============================================================================",
+      "",
       "// LiChao: minimum of lines y = m*x + b at integer x in [lo, hi]. Insert O(log C), query O(log C).",
       "// For maximum, insert (-m, -b) and negate the answer.",
       "struct LiChao {",
@@ -62,6 +70,8 @@
       "cp-lichao-init"
     ],
     "body": [
+      "// [LiChao: Instantiate] (cp-lichao-init)",
+      "// Guide: Instantiate Li Chao Tree over coordinate interval [lo, hi].",
       "LiChao ${1:cht}(${2:0}, ${3:1000000});  // Coordinate domain [lo, hi]",
       "// ${1:cht}.add_line(m, b); long long ans = ${1:cht}.query(x);"
     ],

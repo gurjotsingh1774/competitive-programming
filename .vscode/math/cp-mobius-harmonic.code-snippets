@@ -1,7 +1,15 @@
 {
-  "Linear Sieve for Totient and M\u00f6bius (Phi & Mu)": {
+  "Linear Sieve for Totient and Möbius (Phi & Mu)": {
     "prefix": "cp-mobius-linear-sieve",
     "body": [
+      "// ============================================================================",
+      "//  Linear Sieve for Totient and Möbius (Phi & Mu)",
+      "// ============================================================================",
+      "//  Trigger    : cp-mobius-linear-sieve",
+      "//  Guide      : Linear sieve evaluating Eulers totient phi(x) and Möbius",
+      "//               function mu(x) up to N in strictly O(N) time.",
+      "// ============================================================================",
+      "",
       "// Euler's Linear Sieve: computes phi and mu for all 1 <= i <= n in strictly O(n)",
       "vector<int> spf, primes, phi, mu;",
       "void sieve_phi_mu(int n) {",
@@ -32,11 +40,19 @@
       "    }",
       "}"
     ],
-    "description": "Linear sieve evaluating Eulers totient phi(x) and M\u00f6bius function mu(x) up to N in strictly O(N) time."
+    "description": "Linear sieve evaluating Eulers totient phi(x) and Möbius function mu(x) up to N in strictly O(N) time."
   },
   "Linear Sieve Multi-Function Precomputor": {
     "prefix": "cp-sieve-multi-func",
     "body": [
+      "// ============================================================================",
+      "//  Linear Sieve Multi-Function Precomputor",
+      "// ============================================================================",
+      "//  Trigger    : cp-sieve-multi-func",
+      "//  Guide      : Linear sieve precomputing SPF, primes, mobius mu, totient",
+      "//               phi, and divisor counts d(n) in O(N) time.",
+      "// ============================================================================",
+      "",
       "struct LinearSieve {",
       "    int n;",
       "    vector<int> spf, primes, phi, mu;",
@@ -81,6 +97,9 @@
   "Harmonic Lemma Loop (1D Quotient Chunking)": {
     "prefix": "cp-harmonic-loop-1d",
     "body": [
+      "// [Harmonic Lemma Loop (1D Quotient Chunking)] (cp-harmonic-loop-1d)",
+      "// Guide: Iterates over intervals [l, r] where floor(n / i) is constant in",
+      "//        O(sqrt(n)) time.",
       "for (long long l = 1, r; l <= ${1:n}; l = r + 1) {",
       "    long long q = ${1:n} / l;",
       "    r = ${1:n} / q;",
@@ -93,6 +112,9 @@
   "Harmonic Lemma Loop (2D Quotient Chunking)": {
     "prefix": "cp-harmonic-loop-2d",
     "body": [
+      "// [Harmonic Lemma Loop (2D Quotient Chunking)] (cp-harmonic-loop-2d)",
+      "// Guide: Simultaneous two-variable quotient chunking for floor(n / i) and",
+      "//        floor(m / i) in O(sqrt(n) + sqrt(m)) time.",
       "for (long long l = 1, r; l <= min(${1:n}, ${2:m}); l = r + 1) {",
       "    long long q1 = ${1:n} / l;",
       "    long long q2 = ${2:m} / l;",
@@ -106,6 +128,9 @@
   "Harmonic Lemma Loop with Range Limit K": {
     "prefix": "cp-harmonic-loop-limit",
     "body": [
+      "// [Harmonic Lemma Loop with Range Limit K] (cp-harmonic-loop-limit)",
+      "// Guide: Harmonic quotient chunking bounded up to an upper limit k <= n in",
+      "//        O(sqrt(n)) time.",
       "for (long long l = 1, r; l <= ${2:k}; l = r + 1) {",
       "    long long q = ${1:n} / l;",
       "    r = min((long long)${2:k}, ${1:n} / q);",
@@ -118,6 +143,14 @@
   "Sum of Divisor Counts (Quotient Chunking)": {
     "prefix": "cp-harmonic-sum-counts",
     "body": [
+      "// ============================================================================",
+      "//  Sum of Divisor Counts (Quotient Chunking)",
+      "// ============================================================================",
+      "//  Trigger    : cp-harmonic-sum-counts",
+      "//  Guide      : Computes sum_{i=1}^n d(i) = sum_{i=1}^n floor(n/i) in",
+      "//               O(sqrt(n)) time via Dirichlet hyperbola method.",
+      "// ============================================================================",
+      "",
       "// O(sqrt(n)) computes sum_{i=1}^n d(i) = sum_{d=1}^n floor(n / d)",
       "inline long long sum_divisor_counts_up_to(long long n) {",
       "    long long ans = 0;",
@@ -134,6 +167,14 @@
   "Sum of Divisor Sums (Quotient Chunking)": {
     "prefix": "cp-harmonic-sum-sums",
     "body": [
+      "// ============================================================================",
+      "//  Sum of Divisor Sums (Quotient Chunking)",
+      "// ============================================================================",
+      "//  Trigger    : cp-harmonic-sum-sums",
+      "//  Guide      : Computes sum_{i=1}^n sigma_1(i) = sum_{i=1}^n i *",
+      "//               floor(n/i) in O(sqrt(n)) time via harmonic chunking.",
+      "// ============================================================================",
+      "",
       "// O(sqrt(n)) computes sum_{i=1}^n sigma(i) = sum_{d=1}^n d * floor(n / d)",
       "inline long long sum_divisor_sums_up_to(long long n) {",
       "    long long ans = 0;",

@@ -2,6 +2,14 @@
   "Two-Variable Linear Diophantine Equation Solver": {
     "prefix": "cp-dioph-2var",
     "body": [
+      "// ============================================================================",
+      "//  Two-Variable Linear Diophantine Equation Solver",
+      "// ============================================================================",
+      "//  Trigger    : cp-dioph-2var",
+      "//  Guide      : Finds particular and general solutions to a*x + b*y = c,",
+      "//               and counts solutions in a bounded 2D box.",
+      "// ============================================================================",
+      "",
       "#include<tuple>",
       "#include<numeric>",
       "",
@@ -39,6 +47,14 @@
   "N-Variable Linear Diophantine Equation Solver": {
     "prefix": "cp-dioph-nvar",
     "body": [
+      "// ============================================================================",
+      "//  N-Variable Linear Diophantine Equation Solver",
+      "// ============================================================================",
+      "//  Trigger    : cp-dioph-nvar",
+      "//  Guide      : Solves a_1*x_1 + ... + a_n*x_n = c for integer variables",
+      "//               x_i via sequential Extended GCD.",
+      "// ============================================================================",
+      "",
       "#include <vector>",
       "#include <numeric>",
       "#include <cmath>",
@@ -96,6 +112,14 @@
   "Modulo Shortest Path (Frobenius Diophantine Solver)": {
     "prefix": "cp-dioph-frobenius",
     "body": [
+      "// ============================================================================",
+      "//  Modulo Shortest Path (Frobenius Diophantine Solver)",
+      "// ============================================================================",
+      "//  Trigger    : cp-dioph-frobenius",
+      "//  Guide      : Solves multivariable non-negative Linear Diophantine",
+      "//               equations sum a_i*x_i = B (x_i >= 0) via Dijkstra.",
+      "// ============================================================================",
+      "",
       "#include <vector>",
       "#include <queue>",
       "#include <algorithm>",
@@ -177,6 +201,14 @@
   "Linear Diophantine System with Two Equations": {
     "prefix": "cp-dioph-2eq-system",
     "body": [
+      "// ============================================================================",
+      "//  Linear Diophantine System with Two Equations",
+      "// ============================================================================",
+      "//  Trigger    : cp-dioph-2eq-system",
+      "//  Guide      : Solves a system of 2 linear Diophantine equations with n",
+      "//               unknowns by variable elimination.",
+      "// ============================================================================",
+      "",
       "#include <vector>",
       "#include <numeric>",
       "",
@@ -234,6 +266,14 @@
   "Floor Sum (Lattice Points Under Line)": {
     "prefix": "cp-floor-sum",
     "body": [
+      "// ============================================================================",
+      "//  Floor Sum (Lattice Points Under Line)",
+      "// ============================================================================",
+      "//  Trigger    : cp-floor-sum",
+      "//  Guide      : Computes sum_{i=0}^{n-1} floor((a*i + b) / c) in O(log(a +",
+      "//               c)) time via Euclidean coordinate swap.",
+      "// ============================================================================",
+      "",
       "inline ull floor_sum_unsigned(ull n, ull m, ull a, ull b) {",
       "    ull ans = 0;",
       "    while (true) {",
@@ -259,6 +299,15 @@
   "Generalized Floor Sum (f, g, h)": {
     "prefix": "cp-floor-sum-generalized",
     "body": [
+      "// ============================================================================",
+      "//  Generalized Floor Sum (f, g, h)",
+      "// ============================================================================",
+      "//  Trigger    : cp-floor-sum-generalized",
+      "//  Guide      : Computes f = sum floor((ai+b)/c), g = sum",
+      "//               i*floor((ai+b)/c), and h = sum floor((ai+b)/c)^2 in",
+      "//               O(log(min(a, c))).",
+      "// ============================================================================",
+      "",
       "#include <tuple>",
       "",
       "// Holds results of Generalized Floor Sum for i in [0, n - 1]:",

@@ -5,6 +5,15 @@
       "cp-bit"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Standard Fenwick Tree (BIT)",
+      "// ============================================================================",
+      "//  Trigger    : cp-fenwick, cp-bit",
+      "//  Guide      : Maintains prefix sums under point updates in O(log n) time",
+      "//               (0-indexed interface). Includes O(log n) kth binary lifting",
+      "//               over powers of two.",
+      "// ============================================================================",
+      "",
       "template <typename T> struct BIT {",
       "    int n;          // Array capacity (0-indexed user interface: 0 to n-1)",
       "    vector<T> t;    // Internal Fenwick buffer, 1-indexed (size n + 1)",
@@ -39,6 +48,14 @@
       "cp-range-bit"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Range-Add Range-Sum BIT",
+      "// ============================================================================",
+      "//  Trigger    : cp-fenwick-range, cp-range-bit",
+      "//  Guide      : Supports range addition [l, r] and range sum [l, r] in",
+      "//               O(log n) without lazy segment trees (0-indexed interface).",
+      "// ============================================================================",
+      "",
       "// RangeBIT: range add, range sum on [l, r] (inclusive, 0-indexed).",
       "template <typename T> struct RangeBIT {",
       "    BIT<T> b1;  // Maintains differences sum(v)",
@@ -71,6 +88,14 @@
       "cp-bit2d"
     ],
     "body": [
+      "// ============================================================================",
+      "//  2D Fenwick Tree (BIT2D)",
+      "// ============================================================================",
+      "//  Trigger    : cp-fenwick-2d, cp-bit2d",
+      "//  Guide      : 2D Fenwick tree for point updates and subgrid rectangle sum",
+      "//               queries [x1, x2] x [y1, y2] inclusive (0-indexed).",
+      "// ============================================================================",
+      "",
       "template <typename T> struct BIT2D {",
       "    int n, m;               // Grid dimensions: rows 0 <= x < n, cols 0 <= y < m (0-indexed)",
       "    vector<vector<T>> t;    // Internal 2D Fenwick buffer, 1-indexed (size (n+1) x (m+1))",
@@ -110,6 +135,8 @@
       "cp-fenwick-init"
     ],
     "body": [
+      "// [Fenwick: Instantiate 1D] (cp-bit-init, cp-fenwick-init)",
+      "// Guide: Instantiate 1D Fenwick Tree (0-indexed interface: 0 to n-1).",
       "BIT<${1:long long}> ${2:bit}(${3:n});  // 0-indexed: indices 0 to ${3:n}-1",
       "// ${2:bit}.add(i, val); T sum = ${2:bit}.query(l, r); int idx = ${2:bit}.kth(k);"
     ],
@@ -121,6 +148,9 @@
       "cp-fenwick-range-init"
     ],
     "body": [
+      "// [Fenwick: Instantiate RangeBIT] (cp-range-bit-init, cp-fenwick-range-init)",
+      "// Guide: Instantiate Range-Add Range-Sum Fenwick Tree (0-indexed interface: 0",
+      "//        to n-1).",
       "RangeBIT<${1:long long}> ${2:bit}(${3:n});  // 0-indexed: indices 0 to ${3:n}-1",
       "// ${2:bit}.add(l, r, val); T sum = ${2:bit}.query(l, r);"
     ],
@@ -132,6 +162,9 @@
       "cp-fenwick-2d-init"
     ],
     "body": [
+      "// [Fenwick: Instantiate 2D] (cp-bit2d-init, cp-fenwick-2d-init)",
+      "// Guide: Instantiate 2D Fenwick Tree (0-indexed interface: [0, n-1] x [0,",
+      "//        m-1]).",
       "BIT2D<${1:long long}> ${2:bit2d}(${3:n}, ${4:m});  // 0-indexed: rows 0 to ${3:n}-1, cols 0 to ${4:m}-1",
       "// ${2:bit2d}.add(x, y, val); T sum = ${2:bit2d}.query(x1, y1, x2, y2);"
     ],

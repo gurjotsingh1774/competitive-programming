@@ -6,6 +6,14 @@
       "cp-cpplate"
     ],
     "body": [
+      "// ============================================================================",
+      "//  CP Boilerplate",
+      "// ============================================================================",
+      "//  Trigger    : cp-template, cp-boilerplate, cp-cpplate",
+      "//  Guide      : C++17 competitive programming starter boilerplate (fast",
+      "//               I/O, debug printer, RNG, division helpers, multi-test loop)",
+      "// ============================================================================",
+      "",
       "#include <bits/stdc++.h>",
       "using namespace std;",
       "",
@@ -172,6 +180,14 @@
       "cp-cpplate-short"
     ],
     "body": [
+      "// ============================================================================",
+      "//  CP Boilerplate (short)",
+      "// ============================================================================",
+      "//  Trigger    : cp-template-short, cp-boilerplate-short, cp-cpplate-short",
+      "//  Guide      : Short C++17 competitive programming boilerplate with fast",
+      "//               I/O and basic utilities",
+      "// ============================================================================",
+      "",
       "#include <bits/stdc++.h>",
       "using namespace std;",
       "",
@@ -210,6 +226,13 @@
       "cp-prelude"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Common Types & Prelude",
+      "// ============================================================================",
+      "//  Trigger    : cp-common-types, cp-prelude",
+      "//  Guide      : Common Types & Prelude - Competitive programming template",
+      "// ============================================================================",
+      "",
       "#include<bits/stdc++.h>",
       "using namespace std;",
       "",

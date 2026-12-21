@@ -5,6 +5,14 @@
       "cp-custom-hash-table"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Hash Table with Separate Chaining",
+      "// ============================================================================",
+      "//  Trigger    : cp-hash-table, cp-custom-hash-table",
+      "//  Guide      : Hash Table with Separate Chaining for key-value storage",
+      "//               with expected O(1) operations.",
+      "// ============================================================================",
+      "",
       "#include<vector>",
       "#include<list>",
       "#include<utility>",
@@ -79,6 +87,14 @@
       "cp-anti-hack-hash"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Anti-Hack Custom Hash for Competitive Programming",
+      "// ============================================================================",
+      "//  Trigger    : cp-custom-hash, cp-anti-hack-hash",
+      "//  Guide      : Anti-hack custom hash using splitmix64 with randomized",
+      "//               timestamp seed to prevent O(n^2) hash-collision tests.",
+      "// ============================================================================",
+      "",
       "#include<chrono>",
       "#include<cstdint>",
       "#include<unordered_map>",
@@ -112,6 +128,8 @@
       "cp-hash-map"
     ],
     "body": [
+      "// [Hash: Safe std::unordered_map Instantiate] (cp-safe-map, cp-hash-map)",
+      "// Guide: Instantiate anti-hack std::unordered_map with custom_hash.",
       "unordered_map<${1:long long}, ${2:int}, custom_hash> ${3:mp};",
       "${3:mp}.reserve(${4:1024});  // Pre-allocate buckets to avoid rehashing overhead",
       "${3:mp}.max_load_factor(0.25);  // Keep load factor low for speed"
@@ -124,6 +142,8 @@
       "cp-hash-set"
     ],
     "body": [
+      "// [Hash: Safe std::unordered_set Instantiate] (cp-safe-set, cp-hash-set)",
+      "// Guide: Instantiate anti-hack std::unordered_set with custom_hash.",
       "unordered_set<${1:long long}, custom_hash> ${2:st};",
       "${2:st}.reserve(${3:1024});  // Pre-allocate buckets to avoid rehashing overhead",
       "${2:st}.max_load_factor(0.25);  // Keep load factor low for speed"
@@ -137,6 +157,14 @@
       "cp-gp-hash-table"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Fast Hash Table (PBDS gp_hash_table with chash)",
+      "// ============================================================================",
+      "//  Trigger    : cp-fast-hash-table, cp-fast-map, cp-gp-hash-table",
+      "//  Guide      : Ultra-fast GCC PBDS gp_hash_table with anti-hack chash and",
+      "//               preallocated buckets (3-6x faster than std::unordered_map).",
+      "// ============================================================================",
+      "",
       "#include <cmath>",
       "#include <cstdint>",
       "#include <ext/pb_ds/assoc_container.hpp>",
@@ -174,6 +202,8 @@
       "cp-fast-map-init"
     ],
     "body": [
+      "// [Fast Hash Table: Instantiate Variable] (cp-fast-hash-init, cp-fast-map-init)",
+      "// Guide: Instantiate fast_hash_table variable with preallocated 2^16 buckets.",
       "fast_hash_table<${1:long long}, ${2:int}> ${3:h};  // Preallocated 2^16 buckets, O(1) average lookup/insert"
     ],
     "description": "Instantiate fast_hash_table variable with preallocated 2^16 buckets."
@@ -183,6 +213,8 @@
       "cp-fast-set-init"
     ],
     "body": [
+      "// [Fast Hash Set: Instantiate Variable] (cp-fast-set-init)",
+      "// Guide: Instantiate fast_hash_set variable with preallocated 2^16 buckets.",
       "fast_hash_set<${1:long long}> ${2:st};  // Preallocated 2^16 buckets, O(1) average membership test"
     ],
     "description": "Instantiate fast_hash_set variable with preallocated 2^16 buckets."
@@ -192,9 +224,11 @@
       "cp-gp-table-init"
     ],
     "body": [
+      "// [Raw PBDS gp_hash_table: Instantiate Variable] (cp-gp-table-init)",
+      "// Guide: Instantiate raw __gnu_pbds::gp_hash_table with 5 constructor",
+      "//        arguments for initial bucket size.",
       "__gnu_pbds::gp_hash_table<${1:long long}, ${2:int}, chash> ${3:h}({}, {}, {}, {}, {${4:1 << 16}});  // O(1) average"
     ],
     "description": "Instantiate raw __gnu_pbds::gp_hash_table with 5 constructor arguments for initial bucket size."
   }
 }
-

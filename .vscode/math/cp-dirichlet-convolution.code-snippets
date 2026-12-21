@@ -2,6 +2,14 @@
   "Mertens Function (Du Jiao Sieve)": {
     "prefix": "cp-dirichlet-mertens",
     "body": [
+      "// ============================================================================",
+      "//  Mertens Function (Du Jiao Sieve)",
+      "// ============================================================================",
+      "//  Trigger    : cp-dirichlet-mertens",
+      "//  Guide      : Calculates Mertens function M(n) = sum_{i=1}^n mu(i) in",
+      "//               O(n^(2/3)) time and space via Du Jiao Sieve.",
+      "// ============================================================================",
+      "",
       "// Du Jiao Sieve for Mertens Function M(n) = sum_{i=1}^n mu(i) in O(n^(2/3)) time",
       "using ll = long long;",
       "using i128 = __int128_t;",
@@ -64,6 +72,14 @@
   "Summatory Totient Function (Du Jiao Sieve)": {
     "prefix": "cp-dirichlet-totient",
     "body": [
+      "// ============================================================================",
+      "//  Summatory Totient Function (Du Jiao Sieve)",
+      "// ============================================================================",
+      "//  Trigger    : cp-dirichlet-totient",
+      "//  Guide      : Calculates summatory totient function sum_{i=1}^n phi(i) in",
+      "//               O(n^(2/3)) time and space via Du Jiao Sieve.",
+      "// ============================================================================",
+      "",
       "// Du Jiao Sieve for Summatory Totient S_phi(n) = sum_{i=1}^n phi(i) in O(n^(2/3)) time",
       "using ll = long long;",
       "using i128 = __int128_t;",
@@ -128,6 +144,15 @@
   "Generic Dirichlet Prefix Solver (Du Jiao Sieve)": {
     "prefix": "cp-dirichlet-prefix-generic",
     "body": [
+      "// ============================================================================",
+      "//  Generic Dirichlet Prefix Solver (Du Jiao Sieve)",
+      "// ============================================================================",
+      "//  Trigger    : cp-dirichlet-prefix-generic",
+      "//  Guide      : Generic Du Jiao Sieve computing prefix sums of",
+      "//               multiplicative functions via Dirichlet convolution in",
+      "//               O(n^(2/3)) time.",
+      "// ============================================================================",
+      "",
       "// Generic Dirichlet Prefix / Du Jiao Sieve structure in O(n^(2/3)) time",
       "using ll = long long;",
       "using i128 = __int128_t;",
@@ -163,6 +188,15 @@
   "Coprime Pairs Counting (Du Jiao Sieve)": {
     "prefix": "cp-dirichlet-coprime-pairs",
     "body": [
+      "// ============================================================================",
+      "//  Coprime Pairs Counting (Du Jiao Sieve)",
+      "// ============================================================================",
+      "//  Trigger    : cp-dirichlet-coprime-pairs",
+      "//  Guide      : Counts ordered pairs (x, y) with gcd(x, y) = 1 up to n",
+      "//               using Mertens function and quotient grouping in O(n^(2/3))",
+      "//               time.",
+      "// ============================================================================",
+      "",
       "// Count pairs (x, y) with 1 <= x, y <= n and gcd(x, y) = 1 in O(n^(2/3)) via Du Jiao Sieve",
       "long long count_coprime_pairs(long long n, Mertens &mt) {",
       "    long long ans = 0;",
@@ -179,6 +213,14 @@
   "Sum of GCD Over All Pairs (Du Jiao Sieve)": {
     "prefix": "cp-dirichlet-gcd-sum",
     "body": [
+      "// ============================================================================",
+      "//  Sum of GCD Over All Pairs (Du Jiao Sieve)",
+      "// ============================================================================",
+      "//  Trigger    : cp-dirichlet-gcd-sum",
+      "//  Guide      : Computes sum_{x=1}^n sum_{y=1}^n gcd(x, y) using summatory",
+      "//               totient and quotient grouping in O(n^(2/3)) time.",
+      "// ============================================================================",
+      "",
       "// Sum of gcd(x, y) for 1 <= x, y <= n in O(n^(2/3)) via Summatory Totient Du Jiao Sieve",
       "long long sum_gcd_all_pairs(long long n, SummatoryTotient &st) {",
       "    long long ans = 0;",

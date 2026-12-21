@@ -5,6 +5,16 @@
       "cp-bfs-graph"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Unweighted BFS Distances",
+      "// ============================================================================",
+      "//  Trigger    : cp-bfs, cp-bfs-graph",
+      "//  Guide      : Calculates the shortest path distance from a single source",
+      "//               s to all reachable vertices in an unweighted graph. Returns",
+      "//               -1 for unreachable vertices.",
+      "//  Complexity : Time Complexity: O(V + E) - Space Complexity:",
+      "// ============================================================================",
+      "",
       "inline vector<int> bfs_dist(const vector<vector<int>> &g, int s) {",
       "    vector<int> d(g.size(), -1);",
       "    queue<int> q;",
@@ -23,12 +33,22 @@
     ],
     "description": "Calculates the shortest path distance from a single source s to all reachable vertices in an unweighted graph. Returns -1 for unreachable vertices. | Complexity: - **Time Complexity:** O(V + E) - **Space Complexity:**..."
   },
-  "Topological Sort (Kahn\u2019s Algorithm)": {
+  "Topological Sort (Kahn’s Algorithm)": {
     "prefix": [
       "cp-topo-sort",
       "cp-kahn-algo"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Topological Sort (Kahn’s Algorithm)",
+      "// ============================================================================",
+      "//  Trigger    : cp-topo-sort, cp-kahn-algo",
+      "//  Guide      : Computes a linear topological ordering of a directed",
+      "//               acyclic graph (DAG) by iteratively removing vertices with",
+      "//               in-degree 0. If the output vector has size < n, the graph",
+      "//               contains at least one directed cycle. | Complexi...",
+      "// ============================================================================",
+      "",
       "inline vector<int> topo_sort(const vector<vector<int>> &g) {",
       "    int n = g.size();",
       "    vector<int> indeg(n, 0), order;",
@@ -54,6 +74,16 @@
       "cp-bipartite"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Bipartite 2-Coloring",
+      "// ============================================================================",
+      "//  Trigger    : cp-bipartite-check, cp-bipartite",
+      "//  Guide      : Checks whether an undirected graph is bipartite (contains",
+      "//               no odd cycles). Fills the color vector with values {0, 1}.",
+      "//               Returns false if an odd-length cycle is detected.",
+      "//  Complexity : Time Complexity: O(V + E)",
+      "// ============================================================================",
+      "",
       "inline bool bipartite_coloring(const vector<vector<int>> &g, vector<int> &color) {",
       "    int n = g.size();",
       "    color.assign(n, -1);",
@@ -83,6 +113,16 @@
       "cp-grid-bfs"
     ],
     "body": [
+      "// ============================================================================",
+      "//  2D Grid BFS",
+      "// ============================================================================",
+      "//  Trigger    : cp-grid-bfs",
+      "//  Guide      : Finds shortest grid distances from (sr, sc) to all",
+      "//               reachable cells on a 2D character matrix where '#'",
+      "//               represents obstacles.",
+      "//  Complexity : Time Complexity: O(R · C) - Space Complexity: O(R · C)",
+      "// ============================================================================",
+      "",
       "inline vector<vector<int>> grid_bfs(const vector<string> &grid, int sr, int sc) {",
       "    int n = grid.size(), m = n ? grid[0].size() : 0;",
       "    vector<vector<int>> d(n, vector<int>(m, -1));",
@@ -104,13 +144,23 @@
       "    return d;",
       "}"
     ],
-    "description": "Finds shortest grid distances from (sr, sc) to all reachable cells on a 2D character matrix where '#' represents obstacles. | Complexity: - **Time Complexity:** O(R \u00b7 C) - **Space Complexity:** O(R \u00b7 C)"
+    "description": "Finds shortest grid distances from (sr, sc) to all reachable cells on a 2D character matrix where '#' represents obstacles. | Complexity: - **Time Complexity:** O(R · C) - **Space Complexity:** O(R · C)"
   },
-  "Dijkstra\u2019s Algorithm (with Path Recovery)": {
+  "Dijkstra’s Algorithm (with Path Recovery)": {
     "prefix": [
       "cp-dijkstra"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Dijkstra’s Algorithm (with Path Recovery)",
+      "// ============================================================================",
+      "//  Trigger    : cp-dijkstra",
+      "//  Guide      : Finds single-source shortest paths on graphs with non-",
+      "//               negative edge weights using a min-heap priority queue. If",
+      "//               an optional pointer to a parent array is supplied,",
+      "//               restore_path reconstructs the shortest path vertex by ...",
+      "// ============================================================================",
+      "",
       "static const ll SP_INF = (ll)1e18;",
       "typedef vector<vector<pair<int, ll>>> WGraph;",
       "",
@@ -150,6 +200,16 @@
       "cp-01-bfs"
     ],
     "body": [
+      "// ============================================================================",
+      "//  0-1 BFS",
+      "// ============================================================================",
+      "//  Trigger    : cp-01-bfs",
+      "//  Guide      : When edge weights are restricted to {0, 1}, replaces the",
+      "//               priority queue with a double-ended queue (std::deque).",
+      "//               Pushing weight-0 edges to the front and weight-1 edges to",
+      "//               the back ensures distance monotonicity without ...",
+      "// ============================================================================",
+      "",
       "inline vector<ll> bfs01(const WGraph &g, int s) {",
       "    vector<ll> d(g.size(), SP_INF);",
       "    deque<int> dq;",
@@ -174,6 +234,16 @@
       "cp-bellman-ford"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Bellman-Ford (Negative Cycle Detection)",
+      "// ============================================================================",
+      "//  Trigger    : cp-bellman-ford",
+      "//  Guide      : Relaxes all edges V times. If any distance decreases during",
+      "//               the V-th pass, a negative-weight cycle is reachable from",
+      "//               source s.",
+      "//  Complexity : Time Complexity: O(V · E) - Space Complexity: O(V)",
+      "// ============================================================================",
+      "",
       "// Returns true if a negative-weight cycle is reachable from s.",
       "inline bool bellman_ford(int n, const vector<array<ll, 3>> &edges, int s, vector<ll> &d) {",
       "    d.assign(n, SP_INF), d[s] = 0;",
@@ -189,13 +259,23 @@
       "    return false;",
       "}"
     ],
-    "description": "Relaxes all edges V times. If any distance decreases during the V-th pass, a negative-weight cycle is reachable from source s. | Complexity: - **Time Complexity:** O(V \u00b7 E) - **Space Complexity:** O(V)"
+    "description": "Relaxes all edges V times. If any distance decreases during the V-th pass, a negative-weight cycle is reachable from source s. | Complexity: - **Time Complexity:** O(V · E) - **Space Complexity:** O(V)"
   },
   "Floyd-Warshall (All-Pairs Shortest Paths)": {
     "prefix": [
       "cp-floyd-warshall"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Floyd-Warshall (All-Pairs Shortest Paths)",
+      "// ============================================================================",
+      "//  Trigger    : cp-floyd-warshall",
+      "//  Guide      : Computes the shortest paths between all pairs of vertices",
+      "//               on a dense weight matrix in O(V^3) time via dynamic",
+      "//               programming.",
+      "//  Complexity : Time Complexity: O(V^3) - Space Complexity: O(V^2) in-place",
+      "// ============================================================================",
+      "",
       "// In-place on an adjacency matrix (d[i][i] = 0, d[i][j] = SP_INF if no edge).",
       "inline void floyd_warshall(vector<vector<ll>> &d) {",
       "    int n = d.size();",
@@ -209,12 +289,22 @@
     ],
     "description": "Computes the shortest paths between all pairs of vertices on a dense weight matrix in O(V^3) time via dynamic programming. | Complexity: - **Time Complexity:** O(V^3) - **Space Complexity:** O(V^2) in-place"
   },
-  "Johnson\u2019s Algorithm (All-Pairs on Sparse Graphs)": {
+  "Johnson’s Algorithm (All-Pairs on Sparse Graphs)": {
     "prefix": [
       "cp-johnson",
       "cp-johnson-algo"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Johnson’s Algorithm (All-Pairs on Sparse Graphs)",
+      "// ============================================================================",
+      "//  Trigger    : cp-johnson, cp-johnson-algo",
+      "//  Guide      : Computes all-pairs shortest paths on graphs with arbitrary",
+      "//               (including negative) edge weights, outperforming Floyd-",
+      "//               Warshall on sparse graphs (E \\ll V^2). 1. Adds a super-",
+      "//               source connected to all vertices with weight 0 a...",
+      "// ============================================================================",
+      "",
       "vector<vector<ll>> johnson(int n, const vector<array<ll, 3>>& edges) {",
       "    // 1. Add super-source connected to all vertices with weight 0",
       "    vector<array<ll, 3>> extendedEdges = edges;",

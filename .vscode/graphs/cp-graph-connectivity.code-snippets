@@ -1,10 +1,21 @@
 {
-  "Kruskal\u2019s Algorithm": {
+  "Kruskal’s Algorithm": {
     "prefix": [
       "cp-kruskal",
       "cp-mst-kruskal"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Kruskal’s Algorithm",
+      "// ============================================================================",
+      "//  Trigger    : cp-kruskal, cp-mst-kruskal",
+      "//  Guide      : Sorts all edges by non-decreasing weight and iteratively",
+      "//               incorporates the cheapest edge that connects two previously",
+      "//               disjoint components using a Disjoint Set Union (DSU)",
+      "//               structure.",
+      "//  Complexity : Time Complexity:",
+      "// ============================================================================",
+      "",
       "inline ll kruskal(int n, const vector<tuple<ll, int, int>> &edges, vector<int> *chosen = nullptr) {",
       "    vector<int> idx(edges.size());",
       "    iota(idx.begin(), idx.end(), 0);",
@@ -24,12 +35,23 @@
     ],
     "description": "Sorts all edges by non-decreasing weight and iteratively incorporates the cheapest edge that connects two previously disjoint components using a Disjoint Set Union (DSU) structure. | Complexity: - **Time Complexity:**..."
   },
-  "Prim\u2019s Algorithm (Priority Queue)": {
+  "Prim’s Algorithm (Priority Queue)": {
     "prefix": [
       "cp-prim",
       "cp-mst-prim"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Prim’s Algorithm (Priority Queue)",
+      "// ============================================================================",
+      "//  Trigger    : cp-prim, cp-mst-prim",
+      "//  Guide      : Grows the spanning tree one vertex at a time from an",
+      "//               arbitrary starting vertex. A priority queue tracks the",
+      "//               minimum-weight edge connecting any vertex outside the tree",
+      "//               to a vertex inside the tree.",
+      "//  Complexity : Tim",
+      "// ============================================================================",
+      "",
       "ll prims(int n, const vector<vector<pair<int, ll>>>& g, int start = 0) {",
       "    vector<bool> inMST(n, false);",
       "    priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<>> pq;",
@@ -54,11 +76,21 @@
     ],
     "description": "Grows the spanning tree one vertex at a time from an arbitrary starting vertex. A priority queue tracks the minimum-weight edge connecting any vertex outside the tree to a vertex inside the tree. | Complexity: - **Tim..."
   },
-  "Bor\u016fvka\u2019s Algorithm": {
+  "Borůvka’s Algorithm": {
     "prefix": [
       "cp-boruvka"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Borůvka’s Algorithm",
+      "// ============================================================================",
+      "//  Trigger    : cp-boruvka",
+      "//  Guide      : In each round, every connected component simultaneously",
+      "//               finds its cheapest incident edge to another component,",
+      "//               adding those edges to the MST. Halves the number of",
+      "//               components in each step, completing in at most O(log V...",
+      "// ============================================================================",
+      "",
       "ll boruvka(int n, const vector<tuple<ll, int, int>>& edges) {",
       "    DSU d(n);",
       "    int numComps = n;",
@@ -98,6 +130,16 @@
       "cp-reverse-delete"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Reverse-Delete Algorithm",
+      "// ============================================================================",
+      "//  Trigger    : cp-reverse-delete",
+      "//  Guide      : The dual of Kruskal’s algorithm: sorts all edges in",
+      "//               descending order of weight and removes each edge as long as",
+      "//               its removal does not disconnect the graph.",
+      "//  Complexity : Time Complexity: O(E log V · (V + E))",
+      "// ============================================================================",
+      "",
       "bool isConnectedAfterRemoval(int n, const vector<vector<pair<int, int>>>& adj, int skippedEdgeId) {",
       "    vector<bool> vis(n, false);",
       "    queue<int> q;",
@@ -147,7 +189,7 @@
       "    return totalWeight;",
       "}"
     ],
-    "description": "The dual of Kruskal\u2019s algorithm: sorts all edges in descending order of weight and removes each edge as long as its removal does not disconnect the graph. | Complexity: - **Time Complexity:** O(E log V \u00b7 (V + E)) - **..."
+    "description": "The dual of Kruskal’s algorithm: sorts all edges in descending order of weight and removes each edge as long as its removal does not disconnect the graph. | Complexity: - **Time Complexity:** O(E log V · (V + E)) - **..."
   },
   "Strongly Connected Components (Iterative Tarjan)": {
     "prefix": [
@@ -156,6 +198,16 @@
       "cp-scc"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Strongly Connected Components (Iterative Tarjan)",
+      "// ============================================================================",
+      "//  Trigger    : cp-tarjan-scc, cp-scc-tarjan, cp-scc",
+      "//  Guide      : Partitions a directed graph into maximal strongly connected",
+      "//               subgraphs where every vertex is reachable from every other",
+      "//               vertex. - Iterative Implementation: Uses an explicit stack",
+      "//               to eliminate recursion, preventing ...",
+      "// ============================================================================",
+      "",
       "struct SCC {",
       "    int n, ncomp = 0;",
       "    vector<vector<int>> g;",
@@ -217,6 +269,16 @@
       "cp-2sat"
     ],
     "body": [
+      "// ============================================================================",
+      "//  2-Satisfiability (2-SAT)",
+      "// ============================================================================",
+      "//  Trigger    : cp-2sat",
+      "//  Guide      : Solves the boolean satisfiability problem for formulas in",
+      "//               2-CNF (conjunction of clauses each containing at most two",
+      "//               literals). Builds an implication graph and checks whether",
+      "//               any variable x_i and its negation \\neg x_i ...",
+      "// ============================================================================",
+      "",
       "// Variables 0..n-1. add_or(i, a, j, b) adds clause (x_i == a) OR (x_j == b).",
       "struct TwoSAT {",
       "    int n;",
@@ -247,6 +309,17 @@
       "cp-bridges-articulation"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Bridges & Articulation Points",
+      "// ============================================================================",
+      "//  Trigger    : cp-bridges-cutpoints, cp-bridges-articulation",
+      "//  Guide      : Finds all bridges (edges whose removal increases component",
+      "//               count), articulation points (vertices whose removal",
+      "//               increases component count), and 2-edge-connected",
+      "//               components. Safely handles multigraphs with parallel",
+      "//               edge...",
+      "// ============================================================================",
+      "",
       "struct BridgeFinder {",
       "    int n, m = 0;",
       "    vector<vector<pair<int, int>>> g;  // (to, edge id)",
@@ -307,12 +380,22 @@
     ],
     "description": "Finds all bridges (edges whose removal increases component count), articulation points (vertices whose removal increases component count), and 2-edge-connected components. Safely handles multigraphs with parallel edge..."
   },
-  "Kosaraju\u2019s Algorithm for SCC": {
+  "Kosaraju’s Algorithm for SCC": {
     "prefix": [
       "cp-kosaraju-scc",
       "cp-scc-kosaraju"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Kosaraju’s Algorithm for SCC",
+      "// ============================================================================",
+      "//  Trigger    : cp-kosaraju-scc, cp-scc-kosaraju",
+      "//  Guide      : An intuitive two-pass DFS algorithm for identifying",
+      "//               Strongly Connected Components in directed graphs: 1. Run",
+      "//               DFS on the original graph G, pushing vertices onto a stack",
+      "//               upon post-order exit (finishing order). 2. Comput...",
+      "// ============================================================================",
+      "",
       "#include<vector>",
       "#include<algorithm>",
       "",
@@ -379,6 +462,16 @@
       "cp-bcc"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Biconnected Components (BCC / 2-Vertex-Connected)",
+      "// ============================================================================",
+      "//  Trigger    : cp-bcc",
+      "//  Guide      : A biconnected component (BCC) is a maximal subgraph of an",
+      "//               undirected graph such that any two vertices lie on a common",
+      "//               cycle (no single vertex removal disconnects it). - An edge",
+      "//               stack is maintained during DFS. - When a...",
+      "// ============================================================================",
+      "",
       "#include<vector>",
       "#include<stack>",
       "#include<algorithm>",

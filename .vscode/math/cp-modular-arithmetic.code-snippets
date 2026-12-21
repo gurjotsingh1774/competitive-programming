@@ -2,6 +2,14 @@
   "Modular Arithmetic Basic Operations": {
     "prefix": "cp-mod-ops",
     "body": [
+      "// ============================================================================",
+      "//  Modular Arithmetic Basic Operations",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-ops",
+      "//  Guide      : Safe scalar modular arithmetic operations (addition,",
+      "//               subtraction, multiplication).",
+      "// ============================================================================",
+      "",
       "inline long long mod_add(long long a, long long b, long long mod) {",
       "    return ((a % mod) + (b % mod)) % mod;",
       "}",
@@ -19,6 +27,14 @@
   "Modular Integer (mint)": {
     "prefix": "cp-mod-int",
     "body": [
+      "// ============================================================================",
+      "//  Modular Integer (mint)",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-int",
+      "//  Guide      : Automatic wrapper struct for modular arithmetic under a",
+      "//               prime modulus.",
+      "// ============================================================================",
+      "",
       "#ifndef MOD_VALUE",
       "#define MOD_VALUE998244353",
       "#endif",
@@ -67,6 +83,14 @@
   "Modular Exponentiation (power_mod)": {
     "prefix": "cp-mod-pow",
     "body": [
+      "// ============================================================================",
+      "//  Modular Exponentiation (power_mod)",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-pow",
+      "//  Guide      : Computes a^b mod m in O(log b) time using binary",
+      "//               exponentiation and 128-bit arithmetic.",
+      "// ============================================================================",
+      "",
       "inline ll power_mod(ll a, ll b, ll m) {",
       "    ll r = 1 % m;",
       "    a %= m;",
@@ -84,6 +108,14 @@
   "Extended GCD and Modular Inverse": {
     "prefix": "cp-mod-inv",
     "body": [
+      "// ============================================================================",
+      "//  Extended GCD and Modular Inverse",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-inv",
+      "//  Guide      : Solves a*x + b*y = gcd(a, b) and computes modular inverse",
+      "//               in O(log(min(a, b))).",
+      "// ============================================================================",
+      "",
       "inline ll extended_gcd(ll a, ll b, ll &x, ll &y) {",
       "    if (!b) { x = 1, y = 0; return a; }",
       "    ll x1, y1, g = extended_gcd(b, a % b, x1, y1);",
@@ -101,6 +133,15 @@
   "Wilson's Theorem (Factorial Modulo P)": {
     "prefix": "cp-mod-wilson",
     "body": [
+      "// ============================================================================",
+      "//  Wilson's Theorem (Factorial Modulo P)",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-wilson",
+      "//  Guide      : Computes n! mod p in O(p - n + log p) time via Wilson's",
+      "//               Theorem ((p-1)! == -1 mod p) when n is close to prime p (p",
+      "//               - n <= 10^7).",
+      "// ============================================================================",
+      "",
       "// Wilson's Theorem: (p - 1)! == -1 == p - 1 (mod p) for prime p.",
       "// Computes n! % p in O(p - n + log p) time when n is close to p (p - n <= 10^7).",
       "// Useful when n is close to p (n < p) where standard O(n) factorial calculation would TLE.",
@@ -131,6 +172,14 @@
   "Chinese Remainder Theorem (CRT)": {
     "prefix": "cp-mod-crt",
     "body": [
+      "// ============================================================================",
+      "//  Chinese Remainder Theorem (CRT)",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-crt",
+      "//  Guide      : Finds x mod lcm(m1, m2) satisfying simultaneous congruences",
+      "//               for coprime or non-coprime moduli.",
+      "// ============================================================================",
+      "",
       "inline pair<ll, ll> crt(ll a1, ll m1, ll a2, ll m2) {",
       "    ll p, q, g = extended_gcd(m1, m2, p, q);",
       "    if ((a2 - a1) % g) return {-1, -1};",
@@ -147,6 +196,14 @@
   "Linear Congruence Equation Solver": {
     "prefix": "cp-mod-linear-congruence",
     "body": [
+      "// ============================================================================",
+      "//  Linear Congruence Equation Solver",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-linear-congruence",
+      "//  Guide      : Solves a * x = b (mod m) and returns all gcd(a, m) distinct",
+      "//               solutions in [0, m-1].",
+      "// ============================================================================",
+      "",
       "#include <vector>",
       "#include <numeric>",
       "",
@@ -187,6 +244,14 @@
   "Baby-Step Giant-Step Discrete Logarithm": {
     "prefix": "cp-mod-discrete-log",
     "body": [
+      "// ============================================================================",
+      "//  Baby-Step Giant-Step Discrete Logarithm",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-discrete-log",
+      "//  Guide      : Solves a^x = b (mod m) for coprime or general moduli in",
+      "//               O(sqrt(m)) time using baby-step giant-step.",
+      "// ============================================================================",
+      "",
       "inline ll discrete_log(ll a, ll b, ll m) {",
       "    a %= m, b %= m;",
       "    if (a < 0) a += m;",
@@ -219,6 +284,14 @@
   "Primitive Root of Prime P": {
     "prefix": "cp-mod-primitive-root",
     "body": [
+      "// ============================================================================",
+      "//  Primitive Root of Prime P",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-primitive-root",
+      "//  Guide      : Finds the smallest primitive root modulo prime p by testing",
+      "//               prime factors of p-1.",
+      "// ============================================================================",
+      "",
       "inline ll primitive_root(ll p) {",
       "    if (p == 2) return 1;",
       "    vector<ull> f = factorize_big(p - 1);",
@@ -236,6 +309,14 @@
   "Tonelli-Shanks Modular Square Root": {
     "prefix": "cp-mod-sqrt",
     "body": [
+      "// ============================================================================",
+      "//  Tonelli-Shanks Modular Square Root",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-sqrt",
+      "//  Guide      : Solves x^2 = a (mod p) for odd prime p using the Tonelli-",
+      "//               Shanks algorithm in O(log^2 p).",
+      "// ============================================================================",
+      "",
       "inline ll mod_sqrt(ll a, ll p) {",
       "    a %= p;",
       "    if (a < 0) a += p;",
@@ -262,6 +343,14 @@
   "Discrete Root Solver": {
     "prefix": "cp-mod-discrete-root",
     "body": [
+      "// ============================================================================",
+      "//  Discrete Root Solver",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-discrete-root",
+      "//  Guide      : Solves x^k = a (mod p) for prime p and returns all",
+      "//               solutions in [0, p-1] using primitive roots.",
+      "// ============================================================================",
+      "",
       "#include <vector>",
       "#include <numeric>",
       "#include <algorithm>",
@@ -378,6 +467,14 @@
   "Eulers Totient Function (Trial Division)": {
     "prefix": "cp-mod-totient",
     "body": [
+      "// ============================================================================",
+      "//  Eulers Totient Function (Trial Division)",
+      "// ============================================================================",
+      "//  Trigger    : cp-mod-totient",
+      "//  Guide      : Computes Eulers totient phi(n) via O(sqrt(n)) trial",
+      "//               division factorization.",
+      "// ============================================================================",
+      "",
       "inline long long euler_phi(long long n) {",
       "    long long r = n;",
       "    for (long long p = 2; p * p <= n; p++) {",

@@ -4,6 +4,16 @@
       "cp-dsu"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Standard DSU",
+      "// ============================================================================",
+      "//  Trigger    : cp-dsu",
+      "//  Guide      : Maintains disjoint sets of elements with union-by-size and",
+      "//               path compression (0-indexed: 0 to n-1). Ideal for Kruskal's",
+      "//               MST and static connectivity checks. Tracks total connected",
+      "//               components via comps.",
+      "// ============================================================================",
+      "",
       "struct DSU {",
       "    vector<int> p;  // Parent pointers: p[x] is parent of node x (0-indexed, 0 <= x < n)",
       "    vector<int> s;  // Component sizes: s[x] is size of tree rooted at x (0-indexed)",
@@ -38,6 +48,16 @@
       "cp-rollback-dsu"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Rollback DSU (Undoable)",
+      "// ============================================================================",
+      "//  Trigger    : cp-rollback-dsu",
+      "//  Guide      : Supports historical snapshots and rollback for offline",
+      "//               dynamic connectivity and divide-and-conquer on time",
+      "//               (0-indexed: 0 to n-1). Omits path compression to allow",
+      "//               exact state reversal.",
+      "// ============================================================================",
+      "",
       "struct RollbackDSU {",
       "    vector<int> p;                 // Parent pointers: p[x] is parent of node x (0-indexed, 0 <= x < n)",
       "    vector<int> s;                 // Component sizes: s[x] is size of tree rooted at x (0-indexed)",
@@ -88,6 +108,15 @@
       "cp-weighted-dsu"
     ],
     "body": [
+      "// ============================================================================",
+      "//  Potential (Weighted) DSU",
+      "// ============================================================================",
+      "//  Trigger    : cp-potential-dsu, cp-weighted-dsu",
+      "//  Guide      : Maintains potential equations of the form value[b] -",
+      "//               value[a] = w for 0-indexed elements. Detects contradictions",
+      "//               across constraints.",
+      "// ============================================================================",
+      "",
       "template <class T = long long> struct PotentialDSU {",
       "    vector<int> p;  // Parent pointers (0-indexed, 0 <= x < n)",
       "    vector<T> d;    // Potential offset: d[x] = value[x] - value[parent[x]] (0-indexed)",
@@ -126,6 +155,8 @@
       "cp-dsu-init"
     ],
     "body": [
+      "// [DSU: Instantiate] (cp-dsu-init)",
+      "// Guide: Instantiate standard DSU for n elements (0-indexed: 0 to n-1).",
       "DSU ${1:dsu}(${2:n});  // 0-indexed: elements 0 to ${2:n}-1",
       "// ${1:dsu}.unite(u, v); if (${1:dsu}.same(u, v)) { ... }"
     ],
@@ -136,6 +167,8 @@
       "cp-rollback-dsu-init"
     ],
     "body": [
+      "// [RollbackDSU: Instantiate] (cp-rollback-dsu-init)",
+      "// Guide: Instantiate RollbackDSU for n elements (0-indexed: 0 to n-1).",
       "RollbackDSU ${1:dsu}(${2:n});  // 0-indexed: elements 0 to ${2:n}-1",
       "// int snap = ${1:dsu}.snapshot(); ... ${1:dsu}.rollback(snap);"
     ],
@@ -146,6 +179,9 @@
       "cp-potential-dsu-init"
     ],
     "body": [
+      "// [PotentialDSU: Instantiate] (cp-potential-dsu-init)",
+      "// Guide: Instantiate weighted PotentialDSU for n elements (0-indexed: 0 to",
+      "//        n-1).",
       "PotentialDSU<${1:long long}> ${2:dsu}(${3:n});  // 0-indexed: elements 0 to ${3:n}-1",
       "// ${2:dsu}.unite(u, v, weight); T diff = ${2:dsu}.diff(u, v);"
     ],
